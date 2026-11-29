@@ -1,0 +1,15 @@
+{
+  "name": "willfate-taibu-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local chart runtime; actual resolution is verified before use",
+  "dependencies": {
+    "taibu-mcp": "3.5.0",
+    "taibu-core": "3.5.0",
+    "iztro": "2.6.1"
+  },
+  "overrides": {
+    "taibu-core": "$taibu-core",
+    "iztro": "$iztro"
+  }
+}

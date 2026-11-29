@@ -1,0 +1,9 @@
+fastapi>=0.124
+uvicorn[standard]>=0.30
+pydantic>=2.12
+markitdown[pdf,docx,xlsx,pptx,audio-transcription]>=0.1.4
+docling>=2.70
+dspy>=3.0
+langgraph>=1.0
+qdrant-client>=1.16
+agentlightning>=0.1

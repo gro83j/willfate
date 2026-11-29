@@ -1,0 +1,7 @@
+# Optional local-only BGE reranking. No vector database or model server needed.
+numpy>=1.26
+onnxruntime==1.24.1
+tokenizers==0.22.2
+# Setup/download only; inference never downloads or uploads a user query.
+huggingface-hub==1.4.1
+socksio==1.0.0

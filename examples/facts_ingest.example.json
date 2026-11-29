@@ -1,0 +1,32 @@
+{
+  "facts": [
+    {
+      "kind": "stable_fact",
+      "content": "现居西安，从事软件研发工作，希望平衡职业发展与个人作息。",
+      "tags": "profile,career",
+      "importance": 7
+    },
+    {
+      "kind": "preference",
+      "content": "喜欢结论先行、依据清楚的平实表达，不希望使用宿命论断语。",
+      "tags": "style,preference",
+      "importance": 8
+    }
+  ],
+  "ledger_entries": [
+    {
+      "category": "基础现状",
+      "content": "现居西安，研发岗位，关注未来一年职业进阶节奏"
+    }
+  ],
+  "open_questions": [
+    "出生分钟来自家人记忆，后续可结合既往重大节点复核时辰边界"
+  ],
+  "profile_patch": {
+    "name": "林知行",
+    "gender": "男",
+    "birth_place": "西安",
+    "gregorian_birth": "1996-05-18 14:20",
+    "true_solar_time": "14:20"
+  }
+}

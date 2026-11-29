@@ -1,0 +1,61 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.deepeval/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+ENV/
+
+# Node / runtime dependencies
+node_modules/
+agent/external/taibu-runtime/node_modules/
+agent/external/renhuai-ziwei-doushu/
+agent/external/renhuai-node-runtime/
+agent/external/github/
+
+# User private data, databases, models & runtime logs (NEVER commit)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.onnx
+*.npy
+*.traineddata
+*.log
+*.jsonl
+.env
+.env.*
+!.env.example
+!*.env.example
+*.local.json
+neo4j.env
+
+# Runtime directories if created locally
+books/
+memory_store/
+readings/
+!examples/readings/
+!examples/readings/**
+charts/
+warmstart/
+accounts/
+data/
+tmp/
+agent/shared-books/
+agent/shared-memory/
+agent/graph/neo4j-data/
+agent/graph/neo4j-logs/
+agent/graph/neo4j-import/
+agent/graph/neo4j-plugins/
+agent/graph/config/neo4j.env
+agent/graph/evaluation/reports/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tgz

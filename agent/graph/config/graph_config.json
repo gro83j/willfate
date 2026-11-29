@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "fail_open": true,
+  "project_root": ".",
+  "neo4j": {
+    "uri": "bolt://localhost:7687",
+    "http_url": "http://localhost:7474",
+    "user": "neo4j",
+    "password_env": "DESTINY_NEO4J_PASSWORD",
+    "database": "neo4j",
+    "connection_timeout_seconds": 3,
+    "max_transaction_retry_time_seconds": 5,
+    "subject_routing_policy": {
+      "mode": "third_party_guarded",
+      "test_subjects_enabled": false
+    }
+  },
+  "test": {
+    "default_test_run_id": "test-2026-05-04-zhangsan",
+    "source_prefix": "测试",
+    "protected_primary_subject": "user:primary",
+    "test_subjects": {
+      "zhangsan": "test:zhangsan",
+      "lisi": "test:lisi"
+    }
+  },
+  "logging": {
+    "include_graph_status_in_session_log": true
+  }
+}

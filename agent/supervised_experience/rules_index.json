@@ -1,0 +1,2959 @@
+{
+  "schema": "destiny_studio.supervised_experience.rules.v2",
+  "generated_at": "2026-05-10T13:02:27.957265+00:00",
+  "source_mtime": 1778409391.7960064,
+  "safe_fields": [
+    "category",
+    "question_type",
+    "rule_name",
+    "trigger_condition",
+    "required_action",
+    "boundary",
+    "tags",
+    "evidence_strength",
+    "source_item_strength",
+    "quality_flags"
+  ],
+  "rules": [
+    {
+      "category": "健康",
+      "question_type": "年份事件/健康",
+      "rule_name": "年份健康域先做宫位触发表",
+      "trigger_condition": "年份事件题中，疾厄、福德、命宫至少两轴同时出现煞曜、空耗、火铃或明显五行失衡。",
+      "required_action": "列出被触发的宫位、触发年份和对应健康子域，再按触发数量与宫位贴身程度给健康事件打分。",
+      "boundary": "若只有单一宫位受压，或缺少流年/大限触发记录，则只能保留为弱健康倾向。",
+      "tags": [
+        "应期",
+        "健康",
+        "福德",
+        "疾厄"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻应期",
+      "rule_name": "婚期用三项同向校验",
+      "trigger_condition": "题目要求判断结婚年份，且命盘存在可用的夫妻宫或配偶星信号。",
+      "required_action": "分别记录夫妻宫状态、配偶星合冲、流年/大限契约触发，至少两项同向时才把某一年列为婚期候选。",
+      "boundary": "若只有桃花、人缘或年龄窗口吻合，缺少夫妻宫或配偶星触发，应降级为弱。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "夫妻宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "年份事件/健康与长辈",
+      "rule_name": "复合事件必须逐轴验同动",
+      "trigger_condition": "年份事件同时涉及命主本人和六亲成员，且两个领域都可能有独立应期。",
+      "required_action": "先定位每个受事主体的宫位，再逐一记录大限、流年、冲合刑害是否落在同一时间窗口。",
+      "boundary": "若只能证明一个主体受动，另一个主体缺少触发，应把复合事件降为弱证据。",
+      "tags": [
+        "应期",
+        "健康",
+        "家庭",
+        "六亲"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "父亲应期",
+      "rule_name": "父母寿限需三层收束",
+      "trigger_condition": "题目要求定位父母任一方的重大寿限年份。",
+      "required_action": "分别记录父母宫、父星/母星、流年或大限冲合刑害，再比较候选年份中三层触发是否集中。",
+      "boundary": "只有父母宫静态受损或单一流年冲动时，不得升为中强证据。",
+      "tags": [
+        "家庭",
+        "父母",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "年份事件/慢性健康",
+      "rule_name": "慢性病应期看前史加再触发",
+      "trigger_condition": "健康题指向长期病程、反复治疗或药物负担，而不是一次性外伤。",
+      "required_action": "建立病程时间线，标出首次病象、持续治疗信号和目标年份的疾厄再触发，再判断是否为累积型健康事件。",
+      "boundary": "若没有前史铺垫，或目标年只见轻微健康触发，应降级处理。",
+      "tags": [
+        "健康",
+        "慢性病",
+        "应期"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学历/升学轨迹",
+      "rule_name": "外地升学用学业迁移交叉验证",
+      "trigger_condition": "学历题同时涉及读书层级和离乡、跨区或外地求学。",
+      "required_action": "列出学业星、印星、文昌文曲、迁移宫四项信号，并比较学业触发与迁移触发是否落在同一阶段。",
+      "boundary": "只有迁移强而学业星弱时，不应推断为升学；只有学业强而迁移弱时，优先判断本地升学。",
+      "tags": [
+        "学业",
+        "迁移",
+        "应期"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻应期/仪式拆分",
+      "rule_name": "婚姻动作拆成契约与仪式",
+      "trigger_condition": "婚姻题区分登记、宴客、同居、公开关系等不同婚姻动作。",
+      "required_action": "把候选事实拆成契约落实和社会公开两类，再分别匹配夫妻宫触发、文书契约象和公开仪式象。",
+      "boundary": "若题目只问法律婚姻状态，或缺少连续年份触发，不应扩大成多阶段婚姻流程。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "仪式"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "子女",
+      "question_type": "子女应期",
+      "rule_name": "生育年份需三点同证",
+      "trigger_condition": "题目要求判断子女出生或怀孕生产年份。",
+      "required_action": "分别记录食伤星、子女宫、夫妻宫/身体宫的触发点，并按是否同落孕产窗口排序候选年份。",
+      "boundary": "只有子女宫静态吉或单一食伤透出时，不足以确定具体出生年份。",
+      "tags": [
+        "子女",
+        "应期",
+        "食伤"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "外貌",
+      "question_type": "外貌/体型",
+      "rule_name": "外貌体型优先用静态形体象",
+      "trigger_condition": "题目询问身材、外貌、气质等长期稳定特征。",
+      "required_action": "依次读取命宫主星、身宫、五行偏重、府库/耗散形体象，并把结果合成为体态方向。",
+      "boundary": "若题目涉及某年暴瘦、病后变胖或外伤变化，应转入疾厄和流年应期判断。",
+      "tags": [
+        "外貌",
+        "体型",
+        "命宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "父母关系/家庭事件链",
+      "rule_name": "父母婚变分层定位",
+      "trigger_condition": "父母关系题包含外遇、分居、离家、再婚或法律离婚等多个层级。",
+      "required_action": "把事件拆成关系破口、居住分离、法律变化三张清单，再分别匹配父母宫、夫妻类象和田宅/居住轴触发。",
+      "boundary": "若只能定位其中一个层级，不应把它扩展成完整多年婚变链。",
+      "tags": [
+        "家庭",
+        "父母",
+        "婚变",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "家庭关系/早年抚养",
+      "rule_name": "早年亲缘用父母命兄三宫交叉",
+      "trigger_condition": "题目询问早年照护环境和兄弟姐妹关系，且父母宫、命宫、兄弟宫都有可读信号。",
+      "required_action": "分别记录父母宫的扶助/冲突、命宫的离动/失助、兄弟宫的亲和/刑克，再比较三宫是否同向指向疏离或亲近。",
+      "boundary": "若只有父母宫受煞但命宫和兄弟宫有强扶助，不应直接判为整体亲缘淡薄。",
+      "tags": [
+        "家庭",
+        "父母",
+        "兄弟",
+        "早年"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/财务状态",
+      "rule_name": "经营负担看命官财三轴",
+      "trigger_condition": "题目询问当前工作方式和财务压力，且命宫、官禄宫、财帛宫同时有经营或破耗信号。",
+      "required_action": "为命宫主动性、官禄变化性、财帛压力各打一项分数，再判断是否形成自担风险的职业形态。",
+      "boundary": "若官禄稳定且财帛无破耗，只见命宫动象时，不应直接判为经营负债。",
+      "tags": [
+        "事业",
+        "财帛",
+        "官禄",
+        "经营"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻与子女状态",
+      "rule_name": "婚育组合题逐项验轴",
+      "trigger_condition": "题目同时询问婚姻状态和子女状态。",
+      "required_action": "把候选状态拆成关系是否成立、关系是否破裂、子女是否兑现三项，并分别匹配夫妻宫、命福冲突轴和子女宫。",
+      "boundary": "若只验证到婚姻一项或子女一项，不应把整组婚育状态升为中强证据。",
+      "tags": [
+        "婚姻",
+        "子女",
+        "组合题"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "事业应期/突破年份",
+      "rule_name": "事业突破年份需原局动能加岁运助推",
+      "trigger_condition": "题目要求比较多个年份中的事业突破点。",
+      "required_action": "逐年列出日主承载力、官禄宫触发、财帛联动和迁移动象，再选择触发项最集中且能承接结果的年份。",
+      "boundary": "若缺少大限、流年四化或候选年份横向比较，只能标为弱应期。",
+      "tags": [
+        "事业",
+        "应期",
+        "官禄"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/家庭互动",
+      "rule_name": "性格与家庭压迫需命福亲缘同读",
+      "trigger_condition": "题目描述性格同时包含内外反差、付出模式和家庭互动压力。",
+      "required_action": "分别提取命宫责任/损耗、福德内在反应、父母兄弟宫压力三类信号，再判断是否共同指向边界感弱。",
+      "boundary": "若只有性格星而无家庭宫压力，不应推导为被亲缘系统压迫。",
+      "tags": [
+        "性格",
+        "福德",
+        "家庭",
+        "边界"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "当前职业/生活角色",
+      "rule_name": "当前职业要区分能力与实际重心",
+      "trigger_condition": "题目询问当前职业身份，且官禄宫强但田宅、夫妻或福德宫也强烈牵动。",
+      "required_action": "先评估官禄外用能力，再评估家庭轴牵制强度，最后比较哪一轴更能解释当前生活重心。",
+      "boundary": "若没有阶段运或现实状态线索，强官禄与强家庭轴并存时必须降级为弱。",
+      "tags": [
+        "事业",
+        "田宅",
+        "夫妻",
+        "当前状态"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "年份事件/婚姻契约",
+      "rule_name": "婚姻契约看配偶星与文书象同动",
+      "trigger_condition": "年份事件可能涉及关系正式化、签署或婚姻契约。",
+      "required_action": "记录目标年配偶星是否出现，再检查夫妻宫触发和文昌文曲等文书象是否同步。",
+      "boundary": "只有配偶星出现但无夫妻宫或文书象配合时，不应直接判为登记类事件。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "契约"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "离婚应期",
+      "rule_name": "离婚年份看婚宫压力和配偶星受损",
+      "trigger_condition": "题目要求定位婚姻破裂或法律关系变化年份。",
+      "required_action": "逐年比较夫妻宫触发、配偶星出现/受克、福德破军类切割信号，选择三项最集中的候选年份。",
+      "boundary": "只有感情不顺信号而无配偶星或法律状态触发时，不应直接判为离婚年份。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "关系破裂"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "年份事件/生殖健康",
+      "rule_name": "生殖健康事件需子女疾厄同动",
+      "trigger_condition": "年份事件可能涉及孕育、子女轴或生殖医疗处理。",
+      "required_action": "同时列出子女宫、疾厄宫、夫妻宫和目标流年的触发点，确认至少两个宫位在同一窗口同动。",
+      "boundary": "若只有子女宫或疾厄宫单独受动，且无流年/大限复核，必须标为弱。",
+      "tags": [
+        "健康",
+        "子女",
+        "疾厄",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "年份事件/父亲",
+      "rule_name": "父系重大应期看父母宫和根基冲刑",
+      "trigger_condition": "题目要求判断父亲或父母轴的重大年份事件。",
+      "required_action": "分别记录父母宫主星受损、父系象空耗、流年对年/月/日支根基的刑冲，再比较是否集中在同一候选年。",
+      "boundary": "涉及死亡或重大损耗时，即使信号集中，也应保留人工复核，不晋升为强规则。",
+      "tags": [
+        "家庭",
+        "父母",
+        "应期",
+        "六亲"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格特征",
+      "rule_name": "谨慎性格看命宫稳守与官禄规范",
+      "trigger_condition": "题目询问长期性格，且命宫主星偏稳守，官禄或福德宫有规则、文书、秩序类信号。",
+      "required_action": "先列命宫主星的行动风格，再列官禄/福德的决策模式，比较稳守信号是否压过冲动和冒险信号。",
+      "boundary": "若迁移、福德或命宫同时有强烈破军、七杀、火铃冲动且缺少制约，不应判为低冒险型。",
+      "tags": [
+        "性格",
+        "命宫",
+        "官禄",
+        "风险偏好"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻应期",
+      "rule_name": "婚期先定年份再复核月份",
+      "trigger_condition": "题目要求判断婚姻登记或正式关系的具体时间，且夫妻宫与配偶星都有触发。",
+      "required_action": "先按年份比较夫妻宫触发和配偶星强弱，再用流月、四化或文书契约象复核月份。",
+      "boundary": "若只具备年度触发而没有流月证据，月份级结论必须标为需人工复核。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "配偶星"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "年份事件/创业与财务损失",
+      "rule_name": "合伙损失看仆役空耗与官禄契约",
+      "trigger_condition": "年份事件涉及合作、伙伴、股东、合同或共同经营风险。",
+      "required_action": "先检查仆役宫是否有空劫陀罗等耗损，再检查官禄/财帛是否有文书契约或经营触发，最后比较目标年是否同时引动两轴。",
+      "boundary": "若只有财帛破耗而仆役宫不受动，不应直接归因为合伙对象造成损失。",
+      "tags": [
+        "事业",
+        "合伙",
+        "财务风险",
+        "应期"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "年份事件/父亲健康",
+      "rule_name": "父母健康应期要转宫复核主体",
+      "trigger_condition": "年份或月份事件涉及父母一方的受伤、住院或急性健康问题。",
+      "required_action": "分别检查父母宫、父星/母星象、疾厄伤害星和流月触发，确认受事主体和时间窗口是否重合。",
+      "boundary": "若只能看到命主本人疾厄或笼统父母宫受动，不能直接锁定父母某一方。",
+      "tags": [
+        "家庭",
+        "父母",
+        "健康",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "学业",
+      "question_type": "学历层级",
+      "rule_name": "学历层级看文星与深造承接",
+      "trigger_condition": "题目要求判断学历高低，且盘中既有文星又有现实压力或迁移动象。",
+      "required_action": "先评估文昌文曲和印星能否支持学习，再检查官禄、迁移、福德是否能承接长期深造。",
+      "boundary": "有文星不等于高学历；若深造承接轴弱或现实压力强，应下调学历层级。",
+      "tags": [
+        "学业",
+        "文星",
+        "学历层级"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "感情状态",
+      "rule_name": "未落实感情看婚宫扰动与福德阻滞",
+      "trigger_condition": "题目询问长期恋爱状态而非单一婚期，且夫妻宫有吸引力但同时带煞或阻滞。",
+      "required_action": "分别记录夫妻宫机会信号、夫妻宫破坏信号、福德/命宫推进阻滞，再判断关系能否稳定落地。",
+      "boundary": "若夫妻宫强且有契约、子女、田宅等落地信号，不应仅凭一颗煞曜判为长期单身。",
+      "tags": [
+        "婚姻",
+        "感情状态",
+        "福德"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "学业",
+      "question_type": "学历与职业组合",
+      "rule_name": "高学历专业岗位看文星贵人平台",
+      "trigger_condition": "题目把学历层级和职业平台放在同一组合中判断。",
+      "required_action": "分别评估命宫/官禄文星、贵人星、田宅或官禄平台星、迁移专业服务信号，并确认四项是否同向。",
+      "boundary": "只有文星强但缺少平台和职业专业信号时，不应直接推到高学历高平台职业。",
+      "tags": [
+        "学业",
+        "事业",
+        "职业组合",
+        "文星"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "财运",
+      "question_type": "财务损失应期",
+      "rule_name": "被骗财看人际诱惑与资源劫耗同动",
+      "trigger_condition": "财务题涉及被骗、被拖累、借贷不还或人际导致的损失。",
+      "required_action": "先检查兄弟/仆役宫是否有劫耗和诱惑信号，再检查财帛宫与目标年是否同步承压。",
+      "boundary": "若只有财帛宫破耗而人际宫位无触发，不应归因为被骗或他人造成损失。",
+      "tags": [
+        "财运",
+        "人际财务",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/交友特征",
+      "rule_name": "交友广度与深度分宫判断",
+      "trigger_condition": "题目询问社交活跃度和真心朋友数量。",
+      "required_action": "用仆役/迁移宫判断交友广度，用兄弟宫和福德宫判断亲密信任深度，再比较两者是否分化。",
+      "boundary": "仆役宫旺不等于朋友真心多；兄弟或福德见劫耗时要下调深交质量。",
+      "tags": [
+        "性格",
+        "人际",
+        "仆役",
+        "兄弟"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "财运",
+      "question_type": "理财能力/财务管理",
+      "rule_name": "代管理财看财帛保护与父母资源介入",
+      "trigger_condition": "题目询问理财能力、钱财管理者或长辈是否介入财务。",
+      "required_action": "分别检查财帛宫是否偏保护托管、父母宫是否有资源星、命福是否有决策阻滞，再判断财务主导权。",
+      "boundary": "若财帛宫主动开创且父母宫无资源介入，不应推断为长辈代管。",
+      "tags": [
+        "财运",
+        "理财",
+        "父母",
+        "财帛"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格特征",
+      "rule_name": "胆怯压抑看日主承压与福德顾虑",
+      "trigger_condition": "性格题中原局有主导星但同时出现日主受压、命宫煞曜或福德保守。",
+      "required_action": "比较外在主导星与内在承压信号，若日主和福德同时弱化行动力，则下调果断度判断。",
+      "boundary": "若日主得令且迁移/官禄强动，命宫煞曜可能表现为强势冲动而非胆怯。",
+      "tags": [
+        "性格",
+        "福德",
+        "日主",
+        "决断力"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "家庭财务应期",
+      "rule_name": "家族破财看财帛破耗和父母决策轴",
+      "trigger_condition": "题目询问家庭资产、父母决策或家族财务重大下滑年份。",
+      "required_action": "同时列出财帛宫破耗星、父母宫决策/口舌信号、流年对财库或田宅的冲刑，再比较候选年集中度。",
+      "boundary": "若只见个人财帛破耗而父母/田宅轴不受动，不应推断为家族层面破败。",
+      "tags": [
+        "家庭",
+        "财运",
+        "父母",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "法律限制应期",
+      "rule_name": "法律限制看官禄刑象和人际损耗",
+      "trigger_condition": "年份事件可能涉及法律、拘束、处罚或行动自由受限。",
+      "required_action": "检查官禄宫是否有廉贞、七杀、铃火、擎羊等规则冲突信号，再比较仆役/迁移和流年冲刑是否同步。",
+      "boundary": "法律类结论敏感，若缺少限运和现实触发双重印证，必须保留弱证据和人工复核。",
+      "tags": [
+        "应期",
+        "法律风险",
+        "官禄",
+        "限制"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻应期",
+      "rule_name": "恋爱转婚期看夫妻文书和配偶星",
+      "trigger_condition": "题目已给出恋爱起点并要求判断结婚年份。",
+      "required_action": "以恋爱起点为基准，逐年比较夫妻宫文书契约象、配偶星显现和现实承载星，选择三者最集中的年份。",
+      "boundary": "若只有恋爱时间线而无契约或配偶星触发，不应直接外推结婚年份。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "契约"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻生活状态",
+      "rule_name": "复杂婚况拆成供给子女关系三轴",
+      "trigger_condition": "婚姻题同时描述配偶供给、子女照护和关系破裂。",
+      "required_action": "把婚况拆成配偶资源、子女责任、关系稳定性三项，分别匹配夫妻宫、子女宫、命福/财帛压力。",
+      "boundary": "配偶宫有资源不等于婚姻稳定；关系破耗强时要允许供给和破裂同时存在。",
+      "tags": [
+        "婚姻",
+        "子女",
+        "财帛",
+        "组合题"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "出生家庭环境",
+      "rule_name": "家庭层级用父母田宅资源减耗判断",
+      "trigger_condition": "题目询问原生家庭经济层级或早年家境。",
+      "required_action": "先统计父母宫和田宅宫的资源星，再扣除空劫、煞曜、破耗星，最后用迁移/官禄承接判断家庭支持等级。",
+      "boundary": "父母宫见禄但同见强耗时，不应直接判为富裕；田宅弱时也要下调。",
+      "tags": [
+        "家庭",
+        "田宅",
+        "父母",
+        "家境"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻状态",
+      "rule_name": "婚姻状态先看夫妻宫落地度",
+      "trigger_condition": "题目询问当前是单身、同居、已婚或离婚。",
+      "required_action": "先判断夫妻宫是否有正式主星和辅贵落地，再用命宫、福德、子女宫检查是否有破裂或未落实信号。",
+      "boundary": "命宫波动不等于离婚；只有夫妻宫和关系应期同时破耗时才提高破裂判断。",
+      "tags": [
+        "婚姻",
+        "夫妻宫",
+        "当前状态"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "健康事件/手术部位",
+      "rule_name": "手术部位需疾厄星曜和五行部位同证",
+      "trigger_condition": "题目要求判断手术或重大治疗对应的身体部位。",
+      "required_action": "先用疾厄宫星曜映射身体部位，再用流年五行和命宫破损星复核是否同指一个部位。",
+      "boundary": "器官级健康判断敏感，若星曜和五行部位不能同向，必须标为弱并人工复核。",
+      "tags": [
+        "健康",
+        "疾厄",
+        "手术",
+        "身体部位"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "职业行业",
+      "rule_name": "客户型金融职业看官迁财交叉",
+      "trigger_condition": "题目要求判断职业行业，且盘中同时出现销售、人际服务、文书契约和风险收益信号。",
+      "required_action": "把候选行业映射到官禄工作方式、迁移客户场景、财帛收入结构，再选择三轴同向的行业。",
+      "boundary": "只有文昌文曲不等于金融服务；若缺少客户迁移和风险收益轴，应优先考虑普通文职。",
+      "tags": [
+        "事业",
+        "职业行业",
+        "官禄",
+        "财帛"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "财运",
+      "question_type": "阶段财务状态",
+      "rule_name": "阶段债务看财帛风险和连续岁运压力",
+      "trigger_condition": "题目询问某一阶段的经济状况，且财帛宫有风险星或命福有破耗压力。",
+      "required_action": "连续列出阶段内每一年的财帛触发、命福压力和现实承载，再判断是短期花费、现金流紧张还是债务化。",
+      "boundary": "若只有单年花费或没有连续压力，不应直接判为债务状态。",
+      "tags": [
+        "财运",
+        "债务",
+        "阶段走势"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格特征",
+      "rule_name": "性格画像用命福迁三宫交叉",
+      "trigger_condition": "题目询问长期性格、处事风格或他人感受到的脾气。",
+      "required_action": "分别摘录命宫本性、福德内在感受、迁移对外表达，再判断三者是否指向同一人格表现。",
+      "boundary": "若三宫信号互相冲突，必须降级为混合性格，不得只抓单一主星定论。",
+      "tags": [
+        "性格",
+        "命宫",
+        "福德",
+        "迁移"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "行业适配",
+      "rule_name": "行业选择用官财田三宫交叉",
+      "trigger_condition": "题目要求从多个行业中选择最符合命局的职业领域。",
+      "required_action": "为每个行业建立五行与宫位映射，再逐项比较官禄、财帛、田宅是否同时支持同一行业。",
+      "boundary": "单一田宅强只能提示房产缘；若官禄和财帛不支持经营或职业化，不应直接断为地产行业。",
+      "tags": [
+        "事业",
+        "行业",
+        "田宅",
+        "财帛"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "旁系亲属死亡应期",
+      "rule_name": "旁亲事件先完成转宫定位",
+      "trigger_condition": "题目对象是叔伯、姑姨、兄弟姊妹等非命主本人的六亲。",
+      "required_action": "先写出受事主体的转宫路径，再检查该宫的大限、流年、煞耗是否集中触发。",
+      "boundary": "若转宫路径不明确或只见命主本人的疾厄信号，必须标为弱。",
+      "tags": [
+        "家庭",
+        "六亲",
+        "应期",
+        "转宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻状态/学历组合",
+      "rule_name": "组合事实逐项验真",
+      "trigger_condition": "同一原始考试材料包含婚姻、子女、学历、职业等多个事实维度。",
+      "required_action": "把候选事实拆成独立子命题，逐项匹配夫妻宫、子女宫、学业星、官禄宫，并记录每项是否通过。",
+      "boundary": "任何关键子命题缺少支持时，整组原始考试材料不得升为强证据。",
+      "tags": [
+        "婚姻",
+        "学历",
+        "组合题"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "长期命运走势/健康衰退",
+      "rule_name": "长期衰退看健康财田连锁",
+      "trigger_condition": "题目询问某阶段以后至今的整体命运走势。",
+      "required_action": "按时间顺序标注疾厄、迁移、财帛、田宅四轴触发，判断是否形成健康消耗带动资源下滑的链条。",
+      "boundary": "若只有单年健康事件或单一财务波动，不应扩展为长期整体衰退。",
+      "tags": [
+        "健康",
+        "财帛",
+        "田宅",
+        "长期走势"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "早年家庭/抚养者",
+      "rule_name": "早年抚养看亲近星与父母宫完整性",
+      "trigger_condition": "题目询问儿童或青少年阶段由谁照顾、同住或抚养。",
+      "required_action": "比较命身宫贴近父星还是母星，再检查父母宫是否有离散、空耗、扶助或稳定信号。",
+      "boundary": "若亲近星与父母宫信号相反，或缺少早限配合，只能给中弱判断。",
+      "tags": [
+        "家庭",
+        "父母",
+        "早年"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "父母寿势比较",
+      "rule_name": "父母寿势分别读父星母星",
+      "trigger_condition": "题目比较父亲与母亲的寿势、健康或亲缘强弱。",
+      "required_action": "分开记录父星、母星、父母宫和早限触发，再比较哪一方受损更集中。",
+      "boundary": "若只见父母宫整体受损而父星母星没有差异，不得判断哪一方更短寿。",
+      "tags": [
+        "家庭",
+        "父母",
+        "寿势"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻状态/终身倾向",
+      "rule_name": "独身状态看婚宫和欲望轴同向",
+      "trigger_condition": "题目询问已婚、离异、长期独身或婚育欲望强弱。",
+      "required_action": "比较夫妻宫稳定度、福德欲望强弱、子女宫兑现度和年龄阶段，四项中至少两项同向才提高置信度。",
+      "boundary": "夫妻宫不佳但桃花、配偶星或现实婚缘强时，不得直接判为终身独身。",
+      "tags": [
+        "婚姻",
+        "福德",
+        "夫妻宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "年份事件/本人重病",
+      "rule_name": "疾病主体先做六亲宫位对照",
+      "trigger_condition": "候选事实疾病相同但受事主体可能是本人、伴侣、兄弟或父母。",
+      "required_action": "建立本人、夫妻、兄弟、父母四类宫位对照表，逐项比较流年冲动、疾厄触发和煞耗集中度。",
+      "boundary": "若只证明有重病象但没有主体宫位对照，不得升为中强证据。",
+      "tags": [
+        "健康",
+        "疾厄",
+        "六亲",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "事业稳定性",
+      "rule_name": "长期职业稳定看官财迁三项",
+      "trigger_condition": "题目询问工作稳定、长期同职、退休前职业连续性。",
+      "required_action": "分别给官禄稳定度、财帛连续收入、迁移/仆役变动压力打分，再比较稳定信号是否压过变动信号。",
+      "boundary": "官禄吉不等于同一份工作；若迁移、仆役或大限强动，应降级为职业能力强但环境多变。",
+      "tags": [
+        "事业",
+        "官禄",
+        "财帛",
+        "稳定性"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/年份",
+      "rule_name": "婚期先核妻星再比流年引动",
+      "trigger_condition": "男命婚期题中财妻星已在原局透出或有根，夫妻宫不呈重破，候选流年能合冲财星、夫妻宫或日支。",
+      "required_action": "先列出原局财妻星和夫妻宫状态，再逐个候选流年标注是否合、冲、刑、会财星或夫妻相关支位；只把引动最多且无强破裂象的年份作为婚期倾向。",
+      "boundary": "若缺少大限、流年四化或现实阶段佐证，精确年份只能定为弱证据；若夫妻宫化忌重煞或流年主破裂，应转为关系冲突判断。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "财星",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "子女",
+      "question_type": "子女/出生年份",
+      "rule_name": "子息应期需双重触发",
+      "trigger_condition": "子女年份题中原局有明确子息星，子女宫有触发星，候选流年合冲子息星、子女宫或日时支。",
+      "required_action": "先定位命局子息星，再逐年检查流年是否触发子息星和子女宫；只有两个层面同时被触发时才列为子女年份候选。",
+      "boundary": "若题目要求精确数量、性别或两个具体年份，而盘面只显示子息触发，应保持弱证据并加复核；不能用单一流年合冲直接断出生事实。",
+      "tags": [
+        "子女",
+        "应期",
+        "子息星",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "财运/当前状态",
+      "rule_name": "动态财帛需看命官承接",
+      "trigger_condition": "财运状态题中财帛宫见廉贞七杀等波动竞争星，同时命宫有武曲禄存或官禄宫有紫微贪狼魁钺等承接星。",
+      "required_action": "先判财帛宫是稳定型还是波动型，再检查命宫是否有求财执行力、官禄宫是否有客户或贵人承接；承接足够时判动态增长而非单纯破耗。",
+      "boundary": "若命宫无禄库、官禄无承接或财帛被空劫化忌重夹，应下调为收入不稳或破财；不要仅凭财帛煞星断债务。",
+      "tags": [
+        "财运",
+        "财帛宫",
+        "官禄宫",
+        "收入"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/当前状态",
+      "rule_name": "当前婚姻看夫妻破耗与家庭稳定",
+      "trigger_condition": "当前婚姻状态题中配偶星明确，夫妻宫有文昌文曲等协调星且无重煞同宫，福德或田宅有稳定星。",
+      "required_action": "先确认配偶星存在，再检查夫妻宫是否有空劫化忌火铃等破耗，最后用福德和田宅宫判断家庭稳定支撑；三项同向时判关系稳定。",
+      "boundary": "若夫妻宫虽有文星但被化忌、空劫或流年强冲，应下调为沟通问题；若配偶星混杂且桃花煞重，不宜直接判美满。",
+      "tags": [
+        "婚姻",
+        "夫妻宫",
+        "福德宫",
+        "田宅宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/职业类型",
+      "rule_name": "解释型顾问看官迁田三宫同向",
+      "trigger_condition": "职业题中官禄宫有主导和客户经营星，迁移宫有文昌文曲、魁钺、天相等表达顾问星，田宅宫有天机太阴天马等空间策划象。",
+      "required_action": "先用官禄宫归类职业主轴，再用迁移宫判断是否面对客户输出解释，最后用田宅宫判断是否涉及空间、居宅或环境议题；三项同向时判为解释型空间咨询。",
+      "boundary": "若田宅宫不参与或官禄宫偏实体生产，应改判普通销售、管理或服务业；不要只凭文昌文曲就推咨询职业。",
+      "tags": [
+        "事业",
+        "官禄宫",
+        "迁移宫",
+        "顾问"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "性格",
+      "question_type": "性格",
+      "rule_name": "性格题需命福迁三层拆分",
+      "trigger_condition": "性格题中命宫有强烈或矛盾星曜，福德宫偏稳定内收，迁移宫显示对外克制或紧张。",
+      "required_action": "分别写出命宫外显、福德内在、迁移对外三项结论；若命宫混杂而福德迁移均偏内收，才给内向倾向，并保持强度保守。",
+      "boundary": "若命宫和迁移同时有太阳、七杀、火铃等外放冲动星且福德不稳，应转向外向急躁；混杂盘不宜强断单一性格。",
+      "tags": [
+        "性格",
+        "命宫",
+        "福德宫",
+        "迁移宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/学历",
+      "rule_name": "文星被破动夹制时不直推高学历",
+      "trigger_condition": "学历题中命宫或学业相关位置有文星，但同时见破军、廉贞、七杀等破动实务星，且职业财务宫更强。",
+      "required_action": "先确认文星和印星是否代表学习能力，再检查破动星是否削弱持续就学，最后比较官禄财帛是否更偏实务谋生；三者冲突时下调学历但标记不确定。",
+      "boundary": "若文星化科、印星得令且大限支持教育，应上调；若要精确到小学、中学等细档位而缺少教育应期，保持弱证据。",
+      "tags": [
+        "学业",
+        "学历",
+        "文星",
+        "破军"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/子女状态",
+      "rule_name": "婚缘和子息必须分线判断",
+      "trigger_condition": "婚姻状态题同时涉及是否成婚和是否有子女，配偶星存在但子女宫见地空、地劫、擎羊、陀罗等空耗煞星。",
+      "required_action": "先用配偶星和夫妻宫判是否有婚缘，再单独用子女宫和子息星判子女缘；两线结论不同步时输出婚姻成立但子息弱。",
+      "boundary": "若子女宫有强吉星或子息星被大限流年明显引动，应避免断无子女；若配偶星也严重受损，则需重新评估是否已婚。",
+      "tags": [
+        "婚姻",
+        "子女",
+        "夫妻宫",
+        "子女宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "年份/事业事件",
+      "rule_name": "伏吟年合仆迁财官看合伙远行投资",
+      "trigger_condition": "年份事件题中流年伏吟日柱或强冲命局，同时仆役、迁移、财帛、官禄宫分别出现朋友、远行、资金和冒险经营信号。",
+      "required_action": "先确认流年是否伏吟或冲动关键柱，再分别给仆役、迁移、财帛、官禄四条线标注事件主题；四线同向时判合伙远行投资类事件。",
+      "boundary": "高度具体的事件内容不能由盘面强断；若疾厄迁移煞星更重，应优先比较事故或健康事件；精确年份需保留人工复核。",
+      "tags": [
+        "年份事件",
+        "事业",
+        "投资",
+        "仆役宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "健康/严重疾病",
+      "rule_name": "严重健康应期需疾厄耗损与流年复冲同现",
+      "trigger_condition": "健康年份题中疾厄宫见天机天梁配空劫陀罗等慢性耗损星，流年又复临、冲刑或合动原局关键支位。",
+      "required_action": "先判疾厄宫是否为慢性耗损型，再检查流年是否复临或刑冲关键支，最后评估后一年的五行是否继续耗身；三步同向才列为重病风险。",
+      "boundary": "病名、死亡和精确年份属于高敏结论，必须标弱证据并人工复核；若只有疾厄煞星而无流年触发，不得断严重疾病或死亡。",
+      "tags": [
+        "健康",
+        "疾厄宫",
+        "流年",
+        "重病"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "年份/迁移身份事件",
+      "rule_name": "迁移身份事件看迁移制度星与流年冲动",
+      "trigger_condition": "年份事件题中命宫有破旧立新星，迁移宫有天相、廉贞、魁钺或铃星等制度和外部环境信号，候选流年冲动迁移相关支位。",
+      "required_action": "先定位迁移宫的制度/外地信号，再检查命宫是否支持人生环境转换，最后逐个候选流年比对是否冲合迁移轴或现实手续星。",
+      "boundary": "若缺少大限或外部身份线交叉，不能强断具体证件或国家相关结果；只可判迁移身份类事件倾向。",
+      "tags": [
+        "事业",
+        "迁移",
+        "身份事件",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "年份/未发生事件",
+      "rule_name": "未发生项用缺乏对应宫位触发判定",
+      "trigger_condition": "题目要求识别某类事件未发生，而该事件需要特定宫位稳定落实，但候选流年只触发变动、迁移或其他事务宫位。",
+      "required_action": "先定义正确项所需的核心宫位和最低触发条件，再检查候选流年是否实际扶起该宫位；若核心宫位未被扶稳，只能支持未落实。",
+      "boundary": "不要为了证明未发生而展开其他候选事件；若多个事件宫位都弱，应标弱并请求人工复核。",
+      "tags": [
+        "年份事件",
+        "事业",
+        "官禄宫",
+        "反事实"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/年份",
+      "rule_name": "女命婚期看夫星显化与日支触动",
+      "trigger_condition": "女命婚期题中官夫星藏而不透，夫妻宫有迟滞或现实压力星，候选流年能显化夫星并触动日支或夫妻宫。",
+      "required_action": "先定位官夫星是否透出或藏干有根，再逐年检查流年是否显化夫星、合冲日支或夫妻宫；同时确认不是明显破裂流年。",
+      "boundary": "精确婚年必须有大限或流年四化交叉才可升中强；只有八字流年触动时保持弱证据。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "夫星",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "子女",
+      "question_type": "子女/出生年份",
+      "rule_name": "子女应期看子女宫食伤日时三线",
+      "trigger_condition": "子女年份题中子女宫有生养主星，食伤子息星有根，候选流年合冲日支、时支或子女相关结构。",
+      "required_action": "先确认子女宫是否有生养信号，再定位食伤子息星，最后逐年比较流年对日时支和子女宫的触发强度。",
+      "boundary": "若只见食伤旺而没有流年触动，不能断具体生产年份；精确年份和出生事实需要标弱或复核。",
+      "tags": [
+        "子女",
+        "应期",
+        "食伤",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "子女",
+      "question_type": "子女/生产状态",
+      "rule_name": "子女性别判断必须保守",
+      "trigger_condition": "子女状态题要求判断性别，而盘面只有子女宫柔性星或子息星阴阳倾向，缺少流年和多宫交叉。",
+      "required_action": "先记录子女宫主星阴阳，再检查子息星和流年是否同向；若少于两条独立证据，只能输出弱倾向。",
+      "boundary": "性别、双胎、难产等具体生产事实不能由单一星曜强断；应标弱证据并保留人工复核。",
+      "tags": [
+        "子女",
+        "生产状态",
+        "性别",
+        "子女宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "年份/事业名声",
+      "rule_name": "事业成名看表达星曝光星与伏吟放大",
+      "trigger_condition": "事业年份题中命宫有文昌文曲或巨门等表达设计星，官禄宫有太阳等曝光星，候选流年伏吟日柱或强触发事业输出。",
+      "required_action": "先判命宫是否具备表达创作能力，再检查官禄是否有公众曝光星，最后比较候选流年是否伏吟或冲合日柱和官禄线。",
+      "boundary": "具体客户类型、行业细节和名声规模不能由伏吟直接强断；缺少大限交叉时保持弱证据。",
+      "tags": [
+        "事业",
+        "名声",
+        "官禄宫",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "年份/偏财灵感事件",
+      "rule_name": "非标准偏财事件必须弱证据处理",
+      "trigger_condition": "年份财运题中福德宫有梦感、文星或天马等灵感信号，亲属或财帛宫有贪狼、禄存、火星等偏财投机信号，流年同时触发两线。",
+      "required_action": "先分开确认灵感线和财利线，再检查流年是否同时触发；即使两线同向，也只能输出非标准偏财倾向并标复核。",
+      "boundary": "灵异、博彩、横财规模和亲属具体收益都不能作为可推广强规则；缺少现实佐证时一律弱证据。",
+      "tags": [
+        "财运",
+        "偏财",
+        "福德宫",
+        "非标准事件"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "年份/创业家庭事件",
+      "rule_name": "复合家庭创业事件看三线同动",
+      "trigger_condition": "年份事件题中夫妻宫有拖滞压力，官禄宫有经营曝光星，子女宫有耗损冲突星，候选流年同时合冲家庭和事业相关结构。",
+      "required_action": "分别给夫妻压力、事业经营、子女冲突三条线标注证据；只有三线均被流年触发时，才判断为家庭压力推动创业并伴随子女事件。",
+      "boundary": "具体家庭冲突细节不可由盘面强断；若只有事业线强而家庭线弱，应改判单纯创业或工作变化。",
+      "tags": [
+        "事业",
+        "创业",
+        "家庭事件",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "年份/偏财置业",
+      "rule_name": "进财转置业看财田与流年资产线",
+      "trigger_condition": "年份财运题中财帛或事业线有进财条件，田宅宫有武曲、七杀、紫府等资产行动星，候选流年合冲田宅或现实资产结构。",
+      "required_action": "先确认进财来源宫位，再检查田宅宫是否足以承接资产行动，最后比对流年是否触发田宅或资产支位。",
+      "boundary": "大额金额、家庭动因和具体购买行为不能由单一流年强断；缺少大限交叉时应标弱。",
+      "tags": [
+        "财运",
+        "田宅",
+        "置业",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "健康/严重疾病年份",
+      "rule_name": "严重健康病名需疾厄手术象和流年触发",
+      "trigger_condition": "健康年份题中疾厄宫有破军、七杀、空劫等病变或手术星，同时有魁钺等医疗助力，流年触发疾厄或日主压力。",
+      "required_action": "先判疾厄宫是否为病变/手术型，再检查是否有医疗解救星，最后比对流年是否触发病压与治疗两线。",
+      "boundary": "具体病名、手术细节和精确年份属于高敏医疗结论，必须弱证据并人工复核；不能作为长期强规则推广。",
+      "tags": [
+        "健康",
+        "疾厄宫",
+        "手术",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "出身/家庭",
+      "rule_name": "出身贫富看父母田宅福德三线",
+      "trigger_condition": "出身题中父母宫见七杀、破军、空劫等压力星，田宅宫无强禄库，福德宫有耗损星。",
+      "required_action": "先给父母宫资源稳定度评分，再检查田宅宫资产支撑，最后用福德宫判断早年福分是否被耗；两线以上偏弱时下调家境。",
+      "boundary": "若田宅或财帛有强禄权科并会父母宫吉星，应改判小康或富裕；单一七杀不必然等于贫穷。",
+      "tags": [
+        "家庭",
+        "出身",
+        "父母宫",
+        "田宅宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/学历",
+      "rule_name": "基础学历和高等深造分档判断",
+      "trigger_condition": "学历题中命宫有天梁等正规学习星，文星存在但被破动星夹杂，官禄宫偏实践竞争而非纯学术。",
+      "required_action": "先判是否能完成基础教育，再看文星和印星是否支持高等深造，最后用官禄宫判断是否转向实践路线。",
+      "boundary": "若文昌文曲化科、魁钺多会且印星得令，应上调高等教育；若文星受重煞化忌，应下调。",
+      "tags": [
+        "学业",
+        "学历",
+        "文星",
+        "官禄宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "恋爱/年份",
+      "rule_name": "恋爱应期看夫星与日支同动",
+      "trigger_condition": "恋爱年份题中配偶星原局明显，夫妻宫有互动星，候选流年伏吟日支或冲合配偶星。",
+      "required_action": "先定位配偶星，再检查夫妻宫是否支持互动，最后逐年比对流年是否同时触动日支和配偶星。",
+      "boundary": "若流年冲动强但夫妻宫化忌重，可能是分合冲突而非恋爱开始；精确年份缺少限运交叉时标弱。",
+      "tags": [
+        "婚姻",
+        "恋爱",
+        "夫星",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "流年/感情状态",
+      "rule_name": "分手应期看配偶星受刑与沟通宫受压",
+      "trigger_condition": "感情流年题中夫妻宫有巨门等沟通压力星，候选流年刑冲配偶星或夫妻相关支位，福德或情绪宫有耗损。",
+      "required_action": "先判断夫妻宫沟通压力，再检查流年是否刑冲配偶星，最后查看福德情绪承载是否被耗；三项同向时判关系分离风险。",
+      "boundary": "若同年有强婚嫁禄权科或子息婚约信号，应重新比较关系定局与分离；具体分手事实保持弱证据。",
+      "tags": [
+        "婚姻",
+        "分离",
+        "流年",
+        "夫妻宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "流年/事业机会",
+      "rule_name": "事业获奖看官禄曝光贵人与竞争星",
+      "trigger_condition": "事业流年题中官禄宫有太阳、魁钺等曝光贵人星并会火星等竞争星，迁移宫提供外部平台，流年引动官禄表现。",
+      "required_action": "先确认官禄是否有曝光和贵人，再检查是否有竞争/比赛星，最后看迁移宫和流年是否提供外部舞台。",
+      "boundary": "具体奖项、比赛名称和结果不能由盘面强断；若迁移空耗过重且官禄无贵人，应下调为普通机会。",
+      "tags": [
+        "事业",
+        "比赛",
+        "官禄宫",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/第一次年份",
+      "rule_name": "首次婚期看财妻星夫妻宫日支伏吟",
+      "trigger_condition": "男命婚期题中财妻星有根，夫妻宫稳定，候选流年伏吟或强合冲日支。",
+      "required_action": "先定位财妻星是否有根，再判断夫妻宫是稳定还是破败，最后比较候选流年对日支和夫妻宫的触发强度。",
+      "boundary": "日支伏吟也可能应关系压力或身份变化；若缺少大限婚姻线交叉，应把精确年份标弱。",
+      "tags": [
+        "婚姻",
+        "婚期",
+        "财星",
+        "伏吟"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/再婚年份",
+      "rule_name": "再婚应期看破动后承接和新流年定局",
+      "trigger_condition": "再婚年份题中夫妻宫仍有稳定承接星，财田或关系结构曾见破动，候选流年伏吟时支或重新触发财妻星。",
+      "required_action": "先确认不是无婚缘格局，再检查前段关系破动证据，最后比较候选流年是否重新触发财妻星和生活结构。",
+      "boundary": "再婚属于精确私事实，缺少大限和实际婚姻线交叉时必须弱证据；不能用单一伏吟直接断再婚。",
+      "tags": [
+        "婚姻",
+        "再婚",
+        "应期",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/职业类型",
+      "rule_name": "物流经营看官禄管理与迁移移动",
+      "trigger_condition": "职业题中官禄宫有紫微、七杀、文昌等管理调度星，迁移宫有火星、陀罗、天马或外部行动压力星，命宫有武曲贪狼等经营星。",
+      "required_action": "先归类官禄为管理调度还是文职服务，再检查迁移宫是否显示运输移动，最后用命宫判断雇员还是经营者。",
+      "boundary": "若迁移宫无移动压力而文昌文曲强，可能是文职或翻译；若命宫无经营星，不宜判老板身份。",
+      "tags": [
+        "事业",
+        "职业类型",
+        "官禄宫",
+        "迁移宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "性格",
+      "question_type": "性格",
+      "rule_name": "机巧取捷径看贪廉破文羊组合",
+      "trigger_condition": "性格题中命宫或财帛宫见贪狼、廉贞、破军、文曲、擎羊等机变和破格操作星，福德宫又有快速反应或权衡星。",
+      "required_action": "先判断命宫动机是否偏资源操作，再检查财帛或处事宫是否有破格和文巧星，最后用福德宫确认内在反应速度。",
+      "boundary": "若天府、天梁、禄存等保守承载星占主导且煞星弱，应转向稳重节俭；不要把单一贪狼直接解释为小聪明。",
+      "tags": [
+        "性格",
+        "命宫",
+        "财帛宫",
+        "机巧"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "财运",
+      "question_type": "大运/财政状态",
+      "rule_name": "大运负债看财帛破动与田宅责任同触",
+      "trigger_condition": "大运财务题中财帛宫见廉贞破军擎羊等破动压力星，田宅或家庭宫见地劫等耗损，大运又刑冲财星或家宅责任线。",
+      "required_action": "先评估财帛宫能否长期稳定，再检查田宅家庭宫是否有责任耗损，最后把大运干支与财星、家宅支位作刑冲合害比对。",
+      "boundary": "若财帛有强禄库且田宅无耗，应避免断负债；债务来源属于具体私事实，缺少交叉证据时只给中弱强度。",
+      "tags": [
+        "财运",
+        "大运",
+        "负债",
+        "田宅宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "出身/家庭",
+      "rule_name": "出身层级先分父母田宅后天财",
+      "trigger_condition": "询问原生家境时，父母宫有护持星，田宅宫见空耗，财帛宫另有禄库吉曜。",
+      "required_action": "列出父母宫护持星、田宅宫空耗星、财帛宫禄库星；先用父母宫和田宅宫定原生层级，再把只落在财帛宫的强财信号归为后天财力。",
+      "boundary": "若父母宫重煞化忌或田宅宫强禄权科会照，应分别下调为贫困风险或上调为富裕风险；不要用单一财帛吉曜判原生富裕。",
+      "tags": [
+        "家庭",
+        "出身",
+        "父母宫",
+        "田宅宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/学历",
+      "rule_name": "文星有而印承不足取中段学历",
+      "trigger_condition": "学历题中有文昌文曲或聪明星，同时八字印星弱、受制，或命福宫动荡星重。",
+      "required_action": "分别给文星、印星、命福稳定性打分；文星有分但印星和稳定性扣分时，将学历预期放在基础至中段，不直接推大学以上。",
+      "boundary": "若文昌文曲化科、魁钺强会、印星得令或时代教育普及度很高，应上调；若文星被重煞化忌夹制，应下调。",
+      "tags": [
+        "学业",
+        "学历",
+        "文昌文曲",
+        "印星"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "配偶/事业财力",
+      "rule_name": "配偶经商看夫妻贪狼与财官承接",
+      "trigger_condition": "配偶职业题中夫妻宫见贪狼等经营星，并有辅弼魁钺或财帛、官禄宫的财库管理星承接。",
+      "required_action": "先判定夫妻宫职业象，再检查财帛宫是否有禄库、官禄宫是否有管理执行星；三者同时成立时才上调为经商有成。",
+      "boundary": "若贪狼与空劫化忌重煞同宫，或财帛、官禄无承接，应降为投机、成败反复或经营不稳。",
+      "tags": [
+        "婚姻",
+        "配偶",
+        "经商",
+        "财帛宫"
+      ],
+      "evidence_strength": "strong",
+      "source_item_strength": "strong",
+      "quality_flags": []
+    },
+    {
+      "category": "子女",
+      "question_type": "子女/出生年份",
+      "rule_name": "子息数量和年份分层判读",
+      "trigger_condition": "子女题同时涉及数量和应期，子女宫有主星但会羊陀火铃，且某流年引动食伤、子女宫或日时支。",
+      "required_action": "先用子女宫煞忌给子女数量降级，再逐一比对候选流年是否引动食伤、子女宫和日时支；只在两类证据同向时给出年份倾向。",
+      "boundary": "若题目要求性别、唯一子女或精确出生年份，而盘面只显示子息触发，应保持弱证据，不把应期线索升级为完整事实。",
+      "tags": [
+        "子女",
+        "流年",
+        "食伤",
+        "子女宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "流年/婚姻事件",
+      "rule_name": "婚外情事件先定来源再判离合",
+      "trigger_condition": "婚姻流年题中夫妻宫见贪狼等桃花星及火铃突发星，流年冲动夫妻宫、配偶星或夫妻相关地支。",
+      "required_action": "按顺序比较命宫桃花、夫妻宫桃花、流年冲动对象和缓和星；先判事件更偏命主侧还是配偶侧，再用辅弼禄存天梁等缓和星评估是否离散。",
+      "boundary": "若命宫桃花煞更重或流年直接冲命身，不能默认配偶为主体；若夫妻宫化忌重煞且无缓和星，应提高破裂概率。",
+      "tags": [
+        "婚姻",
+        "流年",
+        "桃花",
+        "夫妻宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/情绪",
+      "rule_name": "性格外显和内在分宫合读",
+      "trigger_condition": "性格题中命宫呈外向或可见度高的星曜，福德宫呈内省、安静或思虑星曜，迁移宫有社交支持。",
+      "required_action": "分别记录命宫外显、迁移互动、福德内在三项结论；只有外显和内在都成立时，输出复合性格而非单一外向或孤僻标签。",
+      "boundary": "若命宫与福德同受重煞化忌夹制，外向可能变成焦躁防御；若迁移宫弱或空耗重，对外社交表现需降级。",
+      "tags": [
+        "性格",
+        "命宫",
+        "福德宫",
+        "迁移宫"
+      ],
+      "evidence_strength": "strong",
+      "source_item_strength": "strong",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/阶段",
+      "rule_name": "夫妻宫情绪星先判关系扰动",
+      "trigger_condition": "婚姻题中夫妻宫见天同、太阴、文昌等柔性或沟通星，并夹火铃等突发情绪煞。",
+      "required_action": "先确认配偶星是否存在，再把夫妻宫星曜拆成婚缘、情绪、沟通、离散四类；只有离散类信号强于情绪类时才升级为分离或死别。",
+      "boundary": "若缺少大限或流年阶段证据，不能把成婚年龄段判为中强；若配偶星入墓绝且夫妻宫重忌强冲，才可上调离散风险。",
+      "tags": [
+        "婚姻",
+        "夫妻宫",
+        "情绪",
+        "阶段判断"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/职业类型",
+      "rule_name": "销售商业看口才交易与资产承接",
+      "trigger_condition": "事业题中官禄宫见巨门、文曲等口才交易星，命宫有对外可见度，财帛或田宅又见贪狼、禄存、紫府等经营积累星。",
+      "required_action": "先把官禄宫归类为交易表达型或技术组织型，再检查命宫是否能面向客户、财帛田宅是否能留存收益；三项同向时判商业经营。",
+      "boundary": "若官禄重煞忌且财帛田宅空耗，可能只是低阶销售或口舌劳碌；若缺少资产承接，不应上调为成功商人。",
+      "tags": [
+        "事业",
+        "官禄宫",
+        "商业",
+        "销售"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "亲属事件/年份",
+      "rule_name": "父母宫稳定时丧亲年份需限年交叉",
+      "trigger_condition": "亲属年份题中父母宫见天府、天梁、魁钺等稳定星，而候选年份跨早年和成年后。",
+      "required_action": "先排除与父母宫稳定性明显冲突的早年极端应事，再逐年检查流年是否冲合父母宫、父母星和相关三方；缺少大限交叉时保持弱证据。",
+      "boundary": "父母宫若被空劫化忌重夹或大运早年强冲父母星，仍可能早丧；单一流年牵动不能支持强断精确年份。",
+      "tags": [
+        "家庭",
+        "父母",
+        "流年",
+        "丧亲"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "田宅/财运阶段",
+      "rule_name": "田宅宫强禄优先判地产获利",
+      "trigger_condition": "田宅运或房产题中田宅宫见紫微、天府、禄存等资产星，并会贪狼、武曲等经营星，财帛或命宫有执行承接。",
+      "required_action": "先给田宅宫资产质量评分，再检查财帛宫能否变现、命宫是否有执行贵人；三项同向时判地产经营获利。",
+      "boundary": "若田宅宫同时见空劫化忌且无禄库承接，应改判置业受阻或资产损耗；若缺少大限飞化，只保留中等强度。",
+      "tags": [
+        "财运",
+        "田宅",
+        "地产",
+        "大限"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "运势",
+      "question_type": "阶段运势",
+      "rule_name": "阶段运势用命宫压力和财官田承接比较",
+      "trigger_condition": "题目要求在多个阶段中比较整体运势高低，且命宫有动荡星、财官田宅有可承接资源。",
+      "required_action": "为每个候选阶段列出大限宫位、财帛承接、官禄承接、田宅承接和命宫压力缓解程度，再按同向项数量排序。",
+      "boundary": "若没有大限宫位表或候选阶段横向比较，只能保留弱到中等证据，不得升强。",
+      "tags": [
+        "运势",
+        "大限",
+        "财帛",
+        "田宅"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻阶段",
+      "rule_name": "婚姻阶段先验夫妻宫和配偶星",
+      "trigger_condition": "题目要求判断结婚所在阶段，且夫妻宫有正式落地信号或八字配偶星明显。",
+      "required_action": "先记录夫妻宫文书/稳定信号，再记录配偶星强弱，最后用大限或流年检查哪个阶段同时触发。",
+      "boundary": "若只有配偶星旺而没有夫妻宫或限运触发，不得直接确定结婚阶段。",
+      "tags": [
+        "婚姻",
+        "大限",
+        "配偶星"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "官非",
+      "question_type": "官非刑事阶段",
+      "rule_name": "官非阶段看口舌冲突和限运同动",
+      "trigger_condition": "题目涉及法律、刑事、诉讼或处罚风险阶段。",
+      "required_action": "列出命宫口舌星、官禄规则星、兄弟/仆役冲突星，再比较候选阶段是否同时引动这些轴线。",
+      "boundary": "法律类结论敏感；没有大限和流年双重触发时，必须标弱并人工复核。",
+      "tags": [
+        "官非",
+        "应期",
+        "人际冲突",
+        "大限"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "灾劫",
+      "question_type": "灾劫年份",
+      "rule_name": "幼年灾劫需小限疾厄同证",
+      "trigger_condition": "题目要求判断幼年灾劫或严重意外年份。",
+      "required_action": "逐年比较小限、命宫、疾厄宫、父母照护轴的煞耗触发，记录是否形成集中同动。",
+      "boundary": "灾劫结论敏感且年份精细；只有静态命疾煞曜时不得升为中强证据。",
+      "tags": [
+        "灾劫",
+        "健康",
+        "小限",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "破财阶段",
+      "rule_name": "破财阶段看财帛波动和资产劫耗集中",
+      "trigger_condition": "题目比较多个阶段的破财程度，且财帛、田宅或父母资源轴有波动和劫耗信号。",
+      "required_action": "为每个阶段列出财帛宫触发、田宅资产触发、父母/资源轴劫耗，再比较哪一阶段触发最集中。",
+      "boundary": "若没有阶段大限对照，只能说明破财倾向，不能强断最严重阶段。",
+      "tags": [
+        "财运",
+        "破财",
+        "大限",
+        "田宅"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻段数",
+      "rule_name": "婚姻段数先判落地再判更替",
+      "trigger_condition": "题目询问婚姻是否存在及是否经历多段关系。",
+      "required_action": "先用夫妻宫和契约象确认正式关系，再用命宫、福德、迁移的离动冲突信号判断是否有更替。",
+      "boundary": "没有明确事件线或离婚应期时，只能判断多段倾向，不宜强断具体段数。",
+      "tags": [
+        "婚姻",
+        "关系更替",
+        "夫妻宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻年份",
+      "rule_name": "早期婚期看夫妻宫动星和官星引动",
+      "trigger_condition": "题目要求判断第一段正式婚姻年份，且夫妻宫有动星或八字配偶星可用。",
+      "required_action": "逐年比较夫妻宫触发、配偶星出现、现实承载星和契约象，选择同动最多的年份。",
+      "boundary": "若缺少大限或四化复核，精确年份必须保留弱证据。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "配偶星"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻原因/婚育同动",
+      "rule_name": "婚育同动看子女突发与夫妻快速落实",
+      "trigger_condition": "婚姻题涉及关系成立原因，且子女宫有突发星、夫妻宫有动星。",
+      "required_action": "先检查子女宫是否有破军、火铃、七杀等突发信号，再检查夫妻宫是否有快速落实或文书契约信号。",
+      "boundary": "若子女宫不受动或夫妻宫无落地信号，不应把婚因归入婚育同动。",
+      "tags": [
+        "婚姻",
+        "子女",
+        "婚育同动"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻结束应期",
+      "rule_name": "婚姻终止链条拆成居住分离和关系结束",
+      "trigger_condition": "题目描述婚姻结束包含搬离、分居、法律终止等连续步骤。",
+      "required_action": "分别匹配田宅/迁移的居住分离信号和夫妻/福德的关系终止信号，再检查是否落在连续时间窗口。",
+      "boundary": "若只能证明关系不顺但田宅或迁移无分离触发，不应写成分步结束链条。",
+      "tags": [
+        "婚姻",
+        "田宅",
+        "关系结束",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻终止原因",
+      "rule_name": "关系暴力原因需主体和伤害轴双确认",
+      "trigger_condition": "婚姻题涉及暴力、伤害、强制控制或安全风险。",
+      "required_action": "先定位受害/施害主体，再检查夫妻宫、福德宫、官禄保护轴和煞曜冲突是否同向。",
+      "boundary": "关系暴力属于高敏感判断；主体不清或只有冲突星时必须标弱并人工复核。",
+      "tags": [
+        "婚姻",
+        "关系风险",
+        "福德",
+        "安全"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻年份",
+      "rule_name": "婚期看夫妻辅贵和日支触发",
+      "trigger_condition": "题目要求判断正式婚姻年份，且夫妻宫有辅贵或八字配偶星明显。",
+      "required_action": "逐年比较夫妻宫触发、配偶星显现、日支或夫妻位被合冲伏吟的集中程度。",
+      "boundary": "若只有日支触发而夫妻宫和配偶星无配合，不应直接判为结婚年份。",
+      "tags": [
+        "婚姻",
+        "应期",
+        "配偶星",
+        "日支"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "离婚年份",
+      "rule_name": "离婚年份看夫妻冲击和行动分离同动",
+      "trigger_condition": "题目要求定位离婚或正式关系终止年份。",
+      "required_action": "逐年记录夫妻宫冲击、福德受伤、迁移/田宅/行动轴分离触发，再选择同动最集中的年份。",
+      "boundary": "若只有关系不顺而无正式状态或居住行动触发，不应强断离婚年份。",
+      "tags": [
+        "婚姻",
+        "离婚",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "工作收入水平",
+      "rule_name": "收入档位看官禄可见度和财帛变现方式",
+      "trigger_condition": "题目询问工作收入大致档位，且官禄、财帛、迁移都有职业变现信号。",
+      "required_action": "分别评估官禄职位能见度、迁移外部机会、财帛变现效率，再把结果映射到低、中、高、顶级收入档。",
+      "boundary": "财帛有口才或专业财不等于顶级收入；缺少资产和强禄权时不宜推最高档。",
+      "tags": [
+        "事业",
+        "收入",
+        "财帛",
+        "官禄"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "资产/房产数量",
+      "rule_name": "房产数量用田宅资产星和变动星估级",
+      "trigger_condition": "题目询问是否拥有房产或房产数量，且田宅宫有资产星或变动星。",
+      "required_action": "先判断田宅宫是否支持有房，再用禄存、武曲、破军、辅弼等信号估计单处、多处或大量资产。",
+      "boundary": "数量级资产判断敏感；静态盘只能估级，不能在无事件线时升为强证据。",
+      "tags": [
+        "财运",
+        "田宅",
+        "资产"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "意外骨折年份",
+      "rule_name": "骨折年份看陀罗筋骨和行动冲撞",
+      "trigger_condition": "题目涉及骨折、跌伤或肢体意外的具体年份。",
+      "required_action": "逐年检查命宫/疾厄的陀罗、空劫、火铃、羊刃信号，再比对流年是否冲动迁移或肢体相关支位。",
+      "boundary": "健康和部位级判断敏感；没有流年冲撞和疾厄同证时必须降级。",
+      "tags": [
+        "健康",
+        "骨折",
+        "疾厄",
+        "应期"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "感情对象类型/分手原因",
+      "rule_name": "早期恋爱耗损看夫妻财帛仆役同动",
+      "trigger_condition": "感情对象题中，夫妻宫有空劫耗损，财帛宫有空火或破耗，人际宫有贪狼、擎羊、武曲等欲望与强势信号。",
+      "required_action": "先列夫妻宫是否耗损，再列财帛是否被关系轴牵动，最后列仆役/迁移是否显示强势桃花对象，并判断三轴是否同向。",
+      "boundary": "若只有桃花或财帛单轴受损，不应推断为特定对象画像；外貌、学历等细节应降级处理。",
+      "tags": [
+        "婚姻",
+        "桃花",
+        "财帛",
+        "关系风险"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "感情对象类型/分手原因",
+      "rule_name": "关系终止责任需对象资源与桃花轴分开判",
+      "trigger_condition": "感情题同时涉及对象条件、对待方式和分手责任，且盘中有资源型对象星与桃花欲望星并见。",
+      "required_action": "先判断对象条件来自夫妻/官禄/迁移哪一轴，再判断命主侧或对象侧的桃花触发位置，最后才定位分手原因。",
+      "boundary": "若只能看到关系不稳而无法区分主体，不得把责任归到某一方。",
+      "tags": [
+        "婚姻",
+        "桃花",
+        "关系终止",
+        "主体定位"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻对象/离婚原因",
+      "rule_name": "婚姻对象与离家原因看迁移夫妻田宅三轴",
+      "trigger_condition": "婚姻题同时涉及对象能力、争吵频率和离家或居住分离，且迁移、夫妻、田宅三宫均有明确信号。",
+      "required_action": "先用迁移宫判对象外在能力与沟通模式，再用夫妻宫判关系耗损，最后用田宅/福德判居住分离或抽离倾向。",
+      "boundary": "若田宅或迁移不受动，不应把普通争吵扩展成离家或修行类原因。",
+      "tags": [
+        "婚姻",
+        "迁移",
+        "田宅",
+        "关系结束"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "严重财务事件/桃花帮助",
+      "rule_name": "严重破财伴桃花援助看财帛仆役田宅连锁",
+      "trigger_condition": "财务事件同时包含被骗破财、外部人际牵引和资源援助，且财帛有空火破耗，仆役有桃花/金钱星，田宅有拖累星。",
+      "required_action": "先确认财帛破耗性质，再确认仆役宫是否同时有诱惑与资源信号，最后检查田宅或福德是否显示资产层面的压力。",
+      "boundary": "若仆役宫没有资源星或桃花星，不应推断有暧昧援助者；诈骗类型应保持弱证据。",
+      "tags": [
+        "财运",
+        "破财",
+        "桃花",
+        "人际财务"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "桃花对象类型/分手原因",
+      "rule_name": "隐藏关系状态看夫妻空耗和田宅牵制",
+      "trigger_condition": "桃花题涉及对象是否有未解除关系或隐藏家庭约束，且夫妻宫有空耗，田宅宫有拖延/文书/约束信号，仆役宫有桃花。",
+      "required_action": "先判断夫妻宫关系是否不完整，再检查田宅宫是否显示既有家庭结构，最后用仆役宫确认桃花对象的牵引力。",
+      "boundary": "若田宅宫无约束信号，不能仅凭夫妻宫空耗推断对象有隐藏关系。",
+      "tags": [
+        "婚姻",
+        "桃花",
+        "田宅",
+        "隐藏关系"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "学业",
+      "question_type": "学历层级",
+      "rule_name": "学历层级用文星扶助和深造阻滞同看",
+      "trigger_condition": "学历题中，命宫或父母宫有文星/贵人扶助，同时官禄或福德宫有陀罗、空劫、铃火等阻滞。",
+      "required_action": "先判定基础学习能力是否成立，再检查深造承接宫位是否受阻，最后把学历归入基础、实用中阶或高学术层级。",
+      "boundary": "有文昌文曲不等于高学历；若深造轴受阻，应避免直接推到最高学位。",
+      "tags": [
+        "学业",
+        "学历层级",
+        "文星",
+        "福德"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻与子女状态",
+      "rule_name": "婚育组合先拆婚姻成立和子女数量",
+      "trigger_condition": "题目同时询问婚姻状态和子女情况，且夫妻宫与子女宫都有可读信号。",
+      "required_action": "先用夫妻宫确认关系是否正式成立，再用子女宫和食伤/生育信号判断子女数量倾向，最后才处理性别细节。",
+      "boundary": "子女性别属于细节判断；若缺少流年生产和性别校验，不应升为强证据。",
+      "tags": [
+        "婚姻",
+        "子女",
+        "组合题"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "健康",
+      "question_type": "年份事件/生殖健康",
+      "rule_name": "生殖健康应期需子女疾厄夫妻三轴同动",
+      "trigger_condition": "年份题涉及流产、生产异常或生殖医疗，且子女宫有波动星，疾厄宫有医疗/处理星，夫妻或迁移有冲击星。",
+      "required_action": "逐年列出子女宫、疾厄宫、夫妻宫和迁移冲击信号，确认是否在同一窗口重复触发。",
+      "boundary": "生殖健康属于敏感判断；若只有子女宫活跃而无疾厄或流年同证，必须标弱。",
+      "tags": [
+        "健康",
+        "子女",
+        "生殖健康",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "子女",
+      "question_type": "子女出生年份与性别",
+      "rule_name": "子女时间性别需应期和性别信号分开验",
+      "trigger_condition": "题目同时询问多个子女的生育时间和性别，且子女宫有活跃或多子女信号。",
+      "required_action": "先确认子女宫是否支持多子女，再逐个候选时间检查子女宫、食伤、夫妻宫触发，最后独立复核性别信号。",
+      "boundary": "若没有逐期生产应期和性别校验，不应把静态子女宫信号升为中强证据。",
+      "tags": [
+        "子女",
+        "应期",
+        "性别判断"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "职业行业",
+      "rule_name": "会计类职业看财帛细账和官禄规则",
+      "trigger_condition": "职业题中，财帛宫有太阴、辅弼等细致资金处理信号，命宫或疾厄有文书星，官禄有规则或审核压力。",
+      "required_action": "先映射候选行业的工作内容，再比较财帛处理方式、文书能力和官禄规则性是否同时支持财务核算。",
+      "boundary": "只有文书星而财帛宫不支持资金处理时，应优先考虑普通文职而非会计。",
+      "tags": [
+        "事业",
+        "职业行业",
+        "财帛",
+        "文书"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "先天疾病/诊断类型",
+      "rule_name": "先天器官结构病看主器官星和疾厄破损",
+      "trigger_condition": "健康题涉及早年诊断、先天结构异常或器官缺损，且命宫/疾厄宫有器官对应星和破军、铃星、空劫等结构异常信号。",
+      "required_action": "先映射主星对应器官，再检查疾厄宫是否有破损/修补/异常信号，最后用五行受压情况复核器官系统。",
+      "boundary": "医学诊断敏感；没有实际诊断资料或多重同证时，不得升为强证据。",
+      "tags": [
+        "健康",
+        "疾厄",
+        "先天疾病",
+        "器官系统"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "原生家庭财力",
+      "rule_name": "原生家境优先看父母田宅而非个人财帛",
+      "trigger_condition": "题目询问原生家庭贫富，且父母宫、田宅宫和个人财帛宫信号不完全一致。",
+      "required_action": "先评估父母宫的贵人/资源，再评估田宅宫的资产平台，最后用个人财帛宫只作修正而非主判。",
+      "boundary": "个人财帛受损不等于原生家庭贫；父母和田宅同时弱时才下调家境层级。",
+      "tags": [
+        "家庭",
+        "父母",
+        "田宅",
+        "家境"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "外貌",
+      "question_type": "外貌体型",
+      "rule_name": "外貌体型用命宫形体福德气质父母修饰三层",
+      "trigger_condition": "题目询问长期外貌体型，且命宫有形体星，福德有气质星，父母或相貌相关宫位有文秀/端正信号。",
+      "required_action": "先判命宫的高矮胖瘦方向，再判福德气质，再用父母/文星修饰五官与肤色倾向。",
+      "boundary": "眼唇等细节精度有限；若三层信号互相冲突，应降级为大体形貌判断。",
+      "tags": [
+        "外貌",
+        "体型",
+        "命宫",
+        "福德"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "年份事件/父母关系",
+      "rule_name": "儿童盘父母离异需关系宫和父母宫转读",
+      "trigger_condition": "题目问早年家中父母关系事件，且关系宫有空耗火羊，父母宫有正式结构或文书信号。",
+      "required_action": "先用父母宫确认父母轴，再用夫妻/田宅宫转读家庭关系状态，最后检查流年是否触发分离或文书变化。",
+      "boundary": "儿童盘转读父母婚姻主体复杂；没有转宫和流年同证时必须标弱。",
+      "tags": [
+        "家庭",
+        "父母",
+        "婚变",
+        "应期"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "财运",
+      "question_type": "父亲资产层级",
+      "rule_name": "父母资产定级看田宅平台父母资源和财帛修正",
+      "trigger_condition": "题目询问父母或家族资产层级，且田宅宫、父母宫和个人财帛宫信号强弱不一。",
+      "required_action": "先评估田宅资产平台，再评估父母宫贵人与社会资源，最后用财帛破耗信号修正最高档或低档判断。",
+      "boundary": "资产金额属于精确私人事实；没有现实资料时只可判断层级，不应升为强证据。",
+      "tags": [
+        "财运",
+        "父母",
+        "田宅",
+        "资产层级"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": [
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "出身/家庭",
+      "rule_name": "空破寒湿合看早年贫寒",
+      "trigger_condition": "出身题中命宫或田宅见地空、破军、廉贞等虚耗破动信号，八字月令又对日主不利。",
+      "required_action": "依次评估命宫承接、田宅稳定、月令扶抑；若两项以上显示耗弱，再把原生家境下调，并检查父母宫是否有强禄权科补救。",
+      "boundary": "单见地空或破军不等于贫穷；若父母、田宅、财帛三宫强禄权科会照，应改判为有资源但早年不稳。",
+      "tags": [
+        "家庭",
+        "出身",
+        "田宅宫",
+        "早年"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/配偶寿限",
+      "rule_name": "配偶死亡类判断需夫星受损加应期",
+      "trigger_condition": "女命婚姻题中夫妻宫有劫空耗损或病象星，且八字官杀夫星有明确根气可被冲刑。",
+      "required_action": "先确认夫妻宫是否有损失象，再定位官杀夫星根，最后查大限流年是否冲刑夫星；缺少第三步时只给弱证据。",
+      "boundary": "若只有夫妻宫动荡而没有夫星受损应期，应判关系不稳而非死亡；死亡类推断必须保守并标记复核风险。",
+      "tags": [
+        "婚姻",
+        "夫星",
+        "夫妻宫",
+        "死亡风险"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "早年事业/谋生方式",
+      "rule_name": "早年谋生看家境弱与表现型财帛",
+      "trigger_condition": "年轻职业题中早年家宅资源弱，官禄宫辛劳煞重，财帛宫见太阳、巨门、文昌文曲、火星等公开表达或技艺星。",
+      "required_action": "先判家境是否迫使早出，再判官禄是否稳定，最后把财帛星曜归类为表达、技艺、体力或组织收入；三项同向时判早年技艺谋生。",
+      "boundary": "若官禄宫有强组织星和科权禄，可能转为正式演艺、公职表达或稳定职业；缺少家境弱证据时不要推少年贫困。",
+      "tags": [
+        "事业",
+        "早年",
+        "财帛宫",
+        "技艺谋生"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "流年/婚姻事件",
+      "rule_name": "适婚期流年合动夫妻结构才取婚嫁",
+      "trigger_condition": "年份事件题中命主处于适婚阶段，流年与夫星根、夫妻宫、日支或时支形成明显合冲。",
+      "required_action": "先核对年龄是否在适婚区间，再标出流年合冲的对象，最后检查疾厄、迁移、财帛是否有更强事件触发；婚恋线最强时才取婚嫁。",
+      "boundary": "若缺少大限或流年四化交叉，只能给弱证据；若同年伤灾或财务线更强，应改判其他事件。",
+      "tags": [
+        "婚姻",
+        "流年",
+        "合动",
+        "年份事件"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "流年/配偶事件",
+      "rule_name": "夫星根受岁冲再看夫妻宫病耗",
+      "trigger_condition": "女命年份题中某流年直接冲官杀夫星根，且夫妻宫带地劫、空耗、天梁病象或动荡星。",
+      "required_action": "定位夫星根后逐一检查岁冲、夫妻宫病耗、流年五行环境；三项同向时判配偶重大健康或离散事件，并保守区分病亡与离婚。",
+      "boundary": "若夫妻宫有强禄权科解救或大限不入夫妻线，不能直接断死亡；死亡类判断即便中等证据也应保留复核空间。",
+      "tags": [
+        "婚姻",
+        "流年",
+        "夫星",
+        "病亡"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "健康/近年状态",
+      "rule_name": "木火燥旺配行动煞看肝胃足患",
+      "trigger_condition": "健康题中木日主或木火过旺，近年流年再助火，行动相关宫位见天马、陀罗、空劫。",
+      "required_action": "先判五行偏燥对应的肝胆和消化代谢部位，再检查行动宫是否有腿足阻滞星，最后用近年流年确认是否被引动。",
+      "boundary": "健康题不能作医学诊断；若疾厄宫有更强手术、血光或慢病组合，应重新比较病种，不可只凭五行偏性定论。",
+      "tags": [
+        "健康",
+        "木火",
+        "肠胃",
+        "足部"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/学历/职业",
+      "rule_name": "聪明高学历和职业稳定分开判",
+      "trigger_condition": "综合题中命宫或八字显示反应快、表达强，但印星弱受制，官禄宫又见天马空劫等不稳定组合。",
+      "required_action": "分别输出聪敏度、读书承载、职业稳定三项评分；聪敏高而印弱时不自动推高学历，官禄动空耗时把职业稳定性下调。",
+      "boundary": "若文昌文曲化科、印星得令或官禄强禄权会照，应上调学历和职业稳定性；不能因聪明信号直接推出高学历。",
+      "tags": [
+        "性格",
+        "学历",
+        "职业",
+        "食伤印星"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "财运",
+      "question_type": "近年财运/事业",
+      "rule_name": "官禄动空耗配外部支持需限运确认",
+      "trigger_condition": "财运事业题中官禄宫见天马、空劫、陀罗等动荡耗散，财帛有进财但留存不足，夫妻或家庭宫位较有资源。",
+      "required_action": "先判官禄稳定性，再判财帛留存力，最后检查夫妻或家庭宫位是否能承担支出；若缺少年份限运，只能给弱到中等结论。",
+      "boundary": "若财帛有禄存化禄且田宅稳定，可能只是忙动但能积累；若没有近年限运触发，不应把静态不稳直接升级为特定年份事实。",
+      "tags": [
+        "财运",
+        "事业",
+        "官禄宫",
+        "伴侣支持"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/关系形态",
+      "rule_name": "非传统关系判断必须弱证据处理",
+      "trigger_condition": "关系形态题中传统配偶星弱或不显，夫妻宫见廉贞贪狼等强桃花非典型组合，并有魁钺辅弼等照护星。",
+      "required_action": "先确认题目确实询问关系形态，再比较传统配偶星、夫妻宫桃花组合和照护星；只能输出倾向，并标记人工复核。",
+      "boundary": "性取向或非传统关系不能脱离题目原始考试材料和多重信号独立断定；若夫星明透且夫妻宫稳定，应回到常规婚姻判断。",
+      "tags": [
+        "婚姻",
+        "关系形态",
+        "廉贪",
+        "夫星"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "家庭背景/父母关系",
+      "rule_name": "父母关系和家境起落分线判读",
+      "trigger_condition": "家庭背景题中父母宫见天同天梁等稳定照顾星，田宅宫有资源星但夹火铃，财务或事业宫又有空耗。",
+      "required_action": "先单独判父母关系，再单独判家境资源，最后用田宅与财务事业宫的波折星判断是否由盛转弱。",
+      "boundary": "若父母宫重煞忌空，不能判关系正常；若田宅财帛强禄无耗，应判持续富裕而不是转弱。",
+      "tags": [
+        "家庭",
+        "父母宫",
+        "田宅宫",
+        "家境起落"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "家庭/出身亲属",
+      "rule_name": "家庭背景分父母损耗地位兄弟三线",
+      "trigger_condition": "家庭背景题中父母宫见空劫耗损，官禄或父母三方见魁钺、天相、廉贞等制度地位星，兄弟宫有主星和禄煞并见。",
+      "required_action": "先判父母宫是否有亲缘损耗，再检查官禄或父母三方是否支持制度性职业地位，最后用兄弟宫判断是否有手足结构。",
+      "boundary": "具体亲属人数、离世年份和职级不能由三宫静态信号强断；缺少限年交叉时应标弱并复核。",
+      "tags": [
+        "家庭",
+        "父母宫",
+        "兄弟宫",
+        "职业背景"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/外貌爱好职业",
+      "rule_name": "文娱经营看命宫刚强和官禄贪狼",
+      "trigger_condition": "性格职业合题中命宫见紫微破军羊铃等强势星，官禄宫见贪狼廉贞和贵人/移动星，迁移或福德有文昌文曲等审美星。",
+      "required_action": "先用命宫判断外显气势和性格硬度，再用官禄宫归类职业场景，最后用福德迁移文星确认兴趣或审美方向。",
+      "boundary": "具体身高、经营场所和音乐类型不能由盘面强断；若官禄无贪狼或文星不参与，应改判其他经营或管理职业。",
+      "tags": [
+        "性格",
+        "事业",
+        "官禄宫",
+        "文娱"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/职业应期",
+      "rule_name": "高等学习中断看文星与破军并见",
+      "trigger_condition": "学历题中文昌文曲、天相等学习文书星强，但命宫或学业相关宫位有破军、擎羊、铃星等破格中断星。",
+      "required_action": "先判学习能力和学科倾向，再检查破格星是否削弱完成度，最后用流年或大限是否触发职业宫来判断转入工作。",
+      "boundary": "具体学校层级、专业和入职年份不能由静态盘强断；缺少应期交叉时保持弱或中等以下。",
+      "tags": [
+        "学业",
+        "职业",
+        "文昌文曲",
+        "破军"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚恋/子女状态",
+      "rule_name": "恋爱缘和婚姻落实分线判断",
+      "trigger_condition": "婚恋状态题中配偶星存在但夫妻宫见陀罗、空劫或化忌等拖滞星，子女宫缺少强生养触发。",
+      "required_action": "先判配偶星是否带来恋爱机会，再检查夫妻宫是否能落实婚姻，最后用子女宫判断子息是否已成局。",
+      "boundary": "若大限流年强力触发夫妻宫或子女宫，应重新评估结婚/生育；不能因有配偶星就直接判已婚。",
+      "tags": [
+        "婚姻",
+        "恋爱",
+        "夫妻宫",
+        "子女宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "家庭",
+      "question_type": "流年/亲属死亡",
+      "rule_name": "亲属死亡应期需父母耗损和流年触发",
+      "trigger_condition": "亲属年份题中父母宫见地劫、地空、化忌等损耗，疾厄或父母三方有病厄虚耗星，流年冲合亲缘相关结构。",
+      "required_action": "先判父母宫损耗程度，再检查病厄线是否参与，最后比对流年是否触发父母宫或亲缘支位；三线同向才列为亲属重大损失。",
+      "boundary": "死亡、具体亲属和精确年份属于敏感结论，缺少大限和四化交叉时必须弱证据并复核。",
+      "tags": [
+        "家庭",
+        "父母宫",
+        "死亡风险",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "儿时家庭/父母状态",
+      "rule_name": "儿时家庭状态看陪伴迁移疾厄三线",
+      "trigger_condition": "儿时家庭题中亲缘宫助力单薄，迁移宫有距离移动压力星，疾厄宫病耗星重。",
+      "required_action": "先判断亲缘宫是否显示稳定陪伴，再用迁移宫确认外出或距离因素，最后检查疾厄宫是否有家庭健康耗损。",
+      "boundary": "具体照护者与病弱对象需结合阴阳星和限年；缺少交叉时保持中弱证据。",
+      "tags": [
+        "家庭",
+        "亲缘宫",
+        "迁移宫",
+        "疾厄宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "灾劫",
+      "question_type": "流年/交通意外",
+      "rule_name": "交通惊险看疾迁移动煞和吉曜缓冲",
+      "trigger_condition": "年份灾劫题中疾厄或迁移宫见天马、火铃、空劫、陀罗等移动损伤星，候选流年刑冲迁移或疾厄相关支位，同时命父或福德有吉曜。",
+      "required_action": "先确认疾厄迁移是否形成移动伤灾组合，再检查流年刑冲是否触发，最后寻找命宫、父母或福德的解救星判断严重度。",
+      "boundary": "若无吉曜缓冲或疾厄煞忌更重，应上调为受伤严重；具体事故类型和年份需复核。",
+      "tags": [
+        "灾劫",
+        "交通",
+        "迁移宫",
+        "疾厄宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "职业/行业",
+      "rule_name": "特殊病亡服务行业看疾厄重参与",
+      "trigger_condition": "职业题中官禄宫主业信号不强，但疾厄宫见廉贞贪狼、空劫、陀罗、天马等病亡耗损和移动服务星，流年又触发职业转换。",
+      "required_action": "先判官禄是否为辅助服务型，再检查疾厄宫是否强于其他行业宫位，最后用流年确认职业转向是否被触发。",
+      "boundary": "具体职业名称和死亡服务行业属于敏感结论，若缺少现实佐证或流年交叉，应标弱并人工复核。",
+      "tags": [
+        "事业",
+        "职业行业",
+        "疾厄宫",
+        "特殊行业"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "感情/婚姻状态",
+      "rule_name": "短暂恋情看配偶星弱和外缘动荡",
+      "trigger_condition": "感情状态题中配偶星弱或不显，夫妻宫偏理想温和但缺少禄权定局，迁移或福德见动荡空耗星。",
+      "required_action": "先判配偶星是否足以落实婚姻，再检查夫妻宫是否有定局星，最后用迁移/福德判断外缘是否短暂反复。",
+      "boundary": "若流年大限强力触发夫妻宫或配偶星，可能进入稳定关系；不能仅凭夫妻宫吉星判已婚。",
+      "tags": [
+        "婚姻",
+        "感情状态",
+        "夫妻宫",
+        "配偶星"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "心理健康/严重年份",
+      "rule_name": "心理低谷年份看福德疾厄与日支伏吟",
+      "trigger_condition": "心理健康年份题中福德宫见天机等思虑星，疾厄宫见空劫陀罗等耗损星，候选流年伏吟日支或形成过强情绪五行局。",
+      "required_action": "先判福德是否敏感多思，再检查疾厄是否有耗损纠结星，最后比对流年是否伏吟日支或放大情绪五行。",
+      "boundary": "心理类严重程度属于高敏健康结论，必须弱证据并人工复核；不能把单一福德天机直接断为特定病名。",
+      "tags": [
+        "健康",
+        "心理压力",
+        "福德宫",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/当前工作生活",
+      "rule_name": "主业管理和副业经营分线判读",
+      "trigger_condition": "当前事业题中官禄宫有七杀、紫微、辅弼等管理执行星，命宫或财帛宫见贪狼、破军、文曲等经营买卖星。",
+      "required_action": "先用官禄宫判断主业职级和稳定性，再用命宫/财帛宫判断是否有经营副线，最后检查禄存天府等资源星是否承接收入。",
+      "boundary": "若官禄空耗重或财帛无承接，应降为普通工作或不稳定经营；不能把破军单独解释为有利买卖。",
+      "tags": [
+        "事业",
+        "职业状态",
+        "官禄宫",
+        "财帛宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/校园事件",
+      "rule_name": "校园桃花事件看命宫桃花和同辈冲突",
+      "trigger_condition": "学业年份题中命宫有贪狼、文曲等桃花表达星，同辈或仆役宫有火星、擎羊、空劫等揭发冲突星，流年触发人际桃花结构。",
+      "required_action": "先确认命宫是否有少年感情互动信号，再检查同辈宫是否有冲突揭发星，最后比对流年是否触发校园或人际轴。",
+      "boundary": "具体处分、亲密行为细节和学校处理属于敏感私事实，缺少多重应期时必须弱证据。",
+      "tags": [
+        "学业",
+        "校园事件",
+        "桃花",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/年份",
+      "rule_name": "婚期看财妻星夫妻宫定局和流年结构转换",
+      "trigger_condition": "男命婚期题中财妻星明显，夫妻宫有武曲天府禄存文昌等稳定或文书星，候选流年合成或冲动生活结构。",
+      "required_action": "先确认财妻星是否有根，再评估夫妻宫是否支持正式定局，最后逐年比较流年是否触发日支、夫妻宫或生活结构转换。",
+      "boundary": "结婚具体年份必须保守；若缺少大限或四化交叉，应标弱或中弱，不可只凭财星明显强断。",
+      "tags": [
+        "婚姻",
+        "婚期",
+        "财星",
+        "夫妻宫"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "婚姻子女/当前状态",
+      "rule_name": "婚姻子女状态分定局数量损耗三线",
+      "trigger_condition": "家庭状态题中夫妻宫有稳定禄库星，子女宫有主星但夹陀罗、空劫或天马等波折星。",
+      "required_action": "先判婚姻是否稳定成局，再评估子女宫是否有子息缘，最后检查煞耗星是否提示生育波折或折损风险。",
+      "boundary": "具体子女数量和生育折损次数属于敏感精确事实，缺少子女大限和流年交叉时必须弱证据。",
+      "tags": [
+        "家庭",
+        "婚姻",
+        "子女宫",
+        "生育波折"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/人际特色",
+      "rule_name": "可靠桃花型性格看贪狼和承载星并见",
+      "trigger_condition": "性格题中命宫有贪狼文曲等桃花社交星，同时福德、夫妻或财帛宫见紫微天府武曲禄存等承载星，官迁有七杀廉贞等胆量星。",
+      "required_action": "先判断命宫社交桃花强度，再检查福德或资源宫是否有承载责任星，最后用官迁宫判断胆量和外部应对。",
+      "boundary": "若贪狼廉贞被重煞化忌主导且缺少承载星，应转为放纵或不稳；不能只凭桃花星判可靠慷慨。",
+      "tags": [
+        "性格",
+        "人际",
+        "桃花",
+        "福德宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/出身",
+      "rule_name": "性格出身合题分命福父官四线",
+      "trigger_condition": "题目同时问性格与出身，命宫见天机太阴等谋略星，福德见巨门铃星等原则争辩星，父母或官禄见紫微禄存等资源星。",
+      "required_action": "先用命宫判断思维和外显性格，再用福德校正内在原则与固执度，最后用父母和官禄宫评估原生资源层级。",
+      "boundary": "若父母田宅财帛同时见空劫化忌，出身富裕需下调；若命宫缺谋略星，不能只凭资源宫判断性格。",
+      "tags": [
+        "性格",
+        "出身",
+        "命宫",
+        "父母宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "性格",
+      "question_type": "审美/居家偏好",
+      "rule_name": "居家审美看田宅福德父母气质",
+      "trigger_condition": "居家风格题中田宅宫有天相、紫微、太阴等空间审美星，福德有文昌文曲或铃星等文艺奇趣信号，父母或命宫有紫微贪狼等华丽气质。",
+      "required_action": "先判田宅宫空间基调，再用福德宫确认个人审美和收藏倾向，最后用父母/命宫气质星校正华丽、复古或简约方向。",
+      "boundary": "具体装修流派和收藏品类型不能由单宫强断；若田宅重空耗无审美星，应降级为居住不稳而非风格偏好。",
+      "tags": [
+        "性格",
+        "审美",
+        "田宅宫",
+        "福德宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "大限/创业领域年份",
+      "rule_name": "创业领域看大限迁移官禄对象宫",
+      "trigger_condition": "大限事业题中限运触发事业转换，迁移或田宅有移动星，官禄有教育指导星，子女宫或对象宫有明显参与。",
+      "required_action": "先确认大限是否触发职业转换，再检查迁移/田宅是否支持外地移动，最后用官禄和对象宫归类行业方向。",
+      "boundary": "具体年份和行业名称需要流年与大限双重交叉；若对象宫不参与，不应推儿童或培训细分领域。",
+      "tags": [
+        "事业",
+        "大限",
+        "创业",
+        "迁移"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "流年/事业转旺",
+      "rule_name": "事业转旺看官禄承接和财帛辅助",
+      "trigger_condition": "流年事业题中官禄宫有天梁、禄存等稳定承接星，财帛宫有辅弼文星等客户资源，流年触发财务现实结构。",
+      "required_action": "先判断官禄宫是否有恢复承接力，再检查财帛宫是否有资源改善星，最后比对流年是否扶起财务或事业支位。",
+      "boundary": "若财帛宫见重空劫化忌且官禄无禄库，不能判转旺；具体商业环境因素需外部事实复核。",
+      "tags": [
+        "事业",
+        "流年",
+        "官禄宫",
+        "财帛宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "健康/严重疾病年份",
+      "rule_name": "鼻喉重病看金水火燥和疾厄触发",
+      "trigger_condition": "健康年份题中命局金水或燥火失衡，疾厄宫有火星、破军、七杀等病变星，流年伏吟或冲动相关五行部位。",
+      "required_action": "先判五行偏性对应的身体部位，再检查疾厄宫是否有病变/治疗星，最后比对流年是否触发该部位与疾厄线。",
+      "boundary": "具体病名、诱因和严重程度属于高敏医疗结论，必须弱证据并人工复核；不能凭五行偏性直接诊断。",
+      "tags": [
+        "健康",
+        "疾厄宫",
+        "呼吸系统",
+        "流年"
+      ],
+      "evidence_strength": "weak",
+      "source_item_strength": "weak",
+      "quality_flags": [
+        "weak_evidence",
+        "needs_human_review"
+      ]
+    },
+    {
+      "category": "家庭",
+      "question_type": "原生家庭/父母关系",
+      "rule_name": "原生家庭稳定优先看父母田宅",
+      "trigger_condition": "原生家庭题中田宅宫见紫微天府等稳定家宅星，父母宫虽有破动星但同时有禄存等承接星。",
+      "required_action": "先评估田宅宫家庭秩序，再检查父母宫破动是否被禄库或吉星承接，最后区分命主自身关系宫和原生父母关系。",
+      "boundary": "若父母宫重空劫化忌且田宅无稳定星，应下调为失和或离散；单见破军铃星不足以断家庭破裂。",
+      "tags": [
+        "家庭",
+        "父母宫",
+        "田宅宫",
+        "原生家庭"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/专业方向",
+      "rule_name": "艺术专业看太阴文曲天相廉贞组合",
+      "trigger_condition": "专业方向题中官禄或学业相关宫位见太阴、文曲、天相、廉贞等审美造型星，命宫有表达或表现星。",
+      "required_action": "先判官禄/学业宫的学科气质，再检查文艺审美星是否成组，最后用命宫确认表达方式偏视觉、音乐、理工或财务。",
+      "boundary": "具体专业名称仍需题目范围和多宫交叉；若武曲禄存财星主导，应转向金融实务，若巨门天机主导则可转语言策划。",
+      "tags": [
+        "学业",
+        "专业方向",
+        "文曲",
+        "官禄宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "婚姻",
+      "question_type": "婚姻/子女状态",
+      "rule_name": "已婚有子看配偶星夫妻宫子女宫三线",
+      "trigger_condition": "婚姻子女状态题中配偶星存在，夫妻宫有助力星承接，子女宫有主星或文星而非完全空耗。",
+      "required_action": "先确认配偶星是否有根，再判断夫妻宫是否能落实婚姻，最后检查子女宫是否有子息星或主星承接。",
+      "boundary": "若夫妻宫重空劫化忌且子女宫无主星，应下调为未婚或未育；具体子女数量需另查限年。",
+      "tags": [
+        "婚姻",
+        "子女",
+        "夫妻宫",
+        "子女宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/行业",
+      "rule_name": "体能训练职业看行动星和身体管理星",
+      "trigger_condition": "职业题中命宫见太阳、天马、火星等运动行动星，疾厄或官禄宫有天相、廉贞、文曲等身体管理和规范服务星。",
+      "required_action": "先判断命宫是否有体能行动特征，再检查疾厄宫是否参与身体管理，最后用官禄宫确认是否为服务指导型职业。",
+      "boundary": "若文曲太阴主导而行动星弱，可能转向艺术或行政服务；不能只凭火星断运动职业。",
+      "tags": [
+        "事业",
+        "职业行业",
+        "命宫",
+        "疾厄宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "外貌",
+      "question_type": "外貌/体态",
+      "rule_name": "健壮体态看命宫运动星和日主根气",
+      "trigger_condition": "外貌体态题中命宫有太阳、天马、火星等行动体能星，八字日主有根或金土承载足，疾厄宫有形体管理星。",
+      "required_action": "先用命宫判断外显体能，再检查日主根气和五行承载，最后用疾厄宫校正体态是健壮、瘦长还是虚弱。",
+      "boundary": "体态判断受现实生活影响大；若疾厄重病耗或命宫空劫重，应下调健壮判断。",
+      "tags": [
+        "外貌",
+        "体态",
+        "命宫",
+        "疾厄宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "学业",
+      "question_type": "学业/学历",
+      "rule_name": "中等学历看文星支持和深造承接不足",
+      "trigger_condition": "学历题中早期教育宫位有文星，但官禄或命宫见地空、铃星等干扰，缺少化科魁钺强会。",
+      "required_action": "先确认是否有基础文星支持，再检查官禄和命宫是否能承接长期学习，最后按基础、中等、高等三档定位。",
+      "boundary": "若文昌文曲化科且印星得力，应上调；若文星完全受制且父母宫破败，应下调。",
+      "tags": [
+        "学业",
+        "学历",
+        "文曲",
+        "官禄宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "事业",
+      "question_type": "事业/早期职业路径",
+      "rule_name": "基层到体制路径看官禄组织星与迁移大平台",
+      "trigger_condition": "早期职业题中官禄宫有天相等制度组织星但夹空耗，命宫有天府等稳定星，迁移宫见紫微七杀辅弼等大平台和执行星。",
+      "required_action": "先判官禄的组织属性和起点层级，再用命宫判断是否适合稳定体系，最后用迁移宫看后续是否进入更大平台。",
+      "boundary": "具体单位性质不能由单宫强断；若命宫贪破强且官禄无制度星，应转向自营或流动行业。",
+      "tags": [
+        "事业",
+        "职业路径",
+        "官禄宫",
+        "迁移宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "运势",
+      "question_type": "岁运/迁移工作",
+      "rule_name": "迁移工作岁运看迁移强宫和官禄空动",
+      "trigger_condition": "岁运迁移题中迁移宫有紫微七杀辅弼等强平台移动星，官禄宫有组织星但带空动，候选年龄段触发迁移/官禄线。",
+      "required_action": "先评估迁移宫是否强于本地田宅，再检查官禄是否有岗位转换信号，最后比较候选岁运是否落在迁移官禄被触发阶段。",
+      "boundary": "具体城市和年龄段需要大限流年交叉；若田宅宫更强且迁移宫受制，应改判本地稳定。",
+      "tags": [
+        "运势",
+        "迁移",
+        "官禄宫",
+        "岁运"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "健康",
+      "question_type": "健康/体质",
+      "rule_name": "运动体质看命宫承载和迁移行动力",
+      "trigger_condition": "体质题中命宫有天府等承载星，迁移宫有紫微七杀等行动执行星，疾厄宫没有重病耗损主轴。",
+      "required_action": "先判断命宫身体承载，再检查迁移宫行动执行力，最后确认疾厄宫是否有重大病耗反证。",
+      "boundary": "若疾厄宫重煞化忌或流年事故强，应下调体质判断；运动习惯不能只凭迁移星强断。",
+      "tags": [
+        "健康",
+        "体质",
+        "命宫",
+        "迁移宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    },
+    {
+      "category": "性格",
+      "question_type": "性格/外界评价",
+      "rule_name": "外界评价看命迁仆三线",
+      "trigger_condition": "性格评价题中命宫有天府等承载原则星，迁移宫有紫微七杀辅弼等外界认可星，仆役宫有天机天梁等朋友义气和照顾星。",
+      "required_action": "先用命宫判断内在承载和原则，再用迁移宫判断外界评价，最后用仆役宫确认朋友同辈是否认可。",
+      "boundary": "若迁移宫重空劫化忌或仆役宫煞忌冲突重，应下调外界尊敬；不能只凭命宫稳重断社交口碑。",
+      "tags": [
+        "性格",
+        "外界评价",
+        "迁移宫",
+        "仆役宫"
+      ],
+      "evidence_strength": "medium",
+      "source_item_strength": "medium",
+      "quality_flags": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "status": "configured",
+  "provider": "sqlite_tfidf",
+  "store_path": "memory_store/books.db",
+  "collection": "selected_book_vectors",
+  "embedding_model": "local hashed char n-gram TF-IDF",
+  "embedding_dim": 2048,
+  "requires_service": false,
+  "service_command": "",
+  "query_mode": "python",
+  "query_entrypoint": "fortune_agents.retriever.HybridRetriever.hybrid_search",
+  "read_only": true,
+  "field_mapping": {
+    "chunk_id": "chunk_id",
+    "text": "text",
+    "score": "score",
+    "title": "metadata.title",
+    "author": "metadata.author",
+    "relative_path": "metadata.relative_path",
+    "source_path": "metadata.source_path",
+    "page": "metadata.page",
+    "chapter": "metadata.chapter",
+    "chunk_index": "metadata.chunk_index",
+    "chunk_hash": "metadata.chunk_hash",
+    "file_ext": "metadata.file_ext",
+    "book_id": "metadata.book_id"
+  },
+  "fallback": {
+    "vector_status": "unavailable",
+    "message": "Book vector store is not configured yet. Do not fabricate book evidence."
+  }
+}
