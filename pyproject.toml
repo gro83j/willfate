@@ -5,13 +5,31 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "willfate"
 version = "0.1.0"
-description = "Local-first Chinese metaphysics chart engine, long-term memory & personal growth AI framework (Skill + 22-tool MCP + CLI)"
-readme = "AGENTS.md"
+description = "Local-first Chinese metaphysics chart engine, classical book retrieval & zero-start long-term memory AI framework (Skill + 22-tool MCP + CLI)"
+readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "gro83j" }]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "ai-agent",
+    "skill",
+    "bazi",
+    "ziwei",
+    "qimen",
+    "liuyao",
+    "astrology",
+    "long-term-memory",
+]
 dependencies = [
     "lunar-python>=1.3.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/gro83j/willfate"
+Repository = "https://github.com/gro83j/willfate.git"
+Issues = "https://github.com/gro83j/willfate/issues"
 
 [project.optional-dependencies]
 ocr = [

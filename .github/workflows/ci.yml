@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, web-ui]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Python core dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Install local chart runtime (taibu-runtime)
+        working-directory: agent/external/taibu-runtime
+        run: npm ci --no-audit --no-fund
+
+      - name: Smoke test CLI init, setup & doctor in clean WILLFATE_HOME
+        env:
+          WILLFATE_HOME: ${{ runner.temp }}/wf_smoke
+          HOME: ${{ runner.temp }}/user_home
+        run: |
+          mkdir -p "$HOME"
+          python willfate_cli.py setup --host all
+          python willfate_cli.py doctor
+          python willfate_cli.py chart --list
+
+      - name: Run core zero-PII test suite (635+ tests)
+        working-directory: agent
+        env:
+          WILLFATE_HOME: ${{ runner.temp }}/wf_pytest
+          DESTINY_BASE_DIR: ${{ runner.temp }}/wf_pytest
+          DESTINY_BOOKS_DIR: ${{ runner.temp }}/wf_pytest/books
+          DESTINY_MEMORY_DIR: ${{ runner.temp }}/wf_pytest/memory_store
+          DESTINY_ACCOUNTS_ROOT: ${{ runner.temp }}/wf_pytest/memory_store/accounts
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+          PYTHONDONTWRITECODE: '1'
+          WILLFATE_CHART_RUNTIME_INTEGRATION: '1'
+        run: python -m pytest -q --tb=short -p no:cacheprovider
+
+      - name: Run optional web-ui bridge self-test & suite (web-ui branch)
+        if: hashFiles('bridge/server.py') != ''
+        env:
+          WILLFATE_HOME: ${{ runner.temp }}/wf_bridge
+          DESTINY_BASE_DIR: ${{ runner.temp }}/wf_bridge
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          python bridge/server.py --self-test
+          python -m pytest bridge/tests -q --tb=short -p no:cacheprovider

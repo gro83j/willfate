@@ -1,0 +1,16 @@
+WillFate Open-Source Notices
+============================
+
+Copyright (c) 2026 gro83j. Released under the MIT License.
+
+1. Zero Private Data & Bring-Your-Own Corpus Policy
+   - This repository ships with ZERO personal profiles, ZERO private databases,
+     and ZERO copyrighted third-party books or scanned texts.
+   - All user memories, chart caches, and reading logs are created locally from
+     scratch under `~/.willfate` (`WILLFATE_HOME`) on the user's own machine.
+
+2. Third-Party Runtime Dependencies (Installed via pip / npm by the user)
+   - `lunar-python` (MIT) — Solar/Lunar calendar & Eight-Character utilities.
+   - `taibu-mcp` & `taibu-core` (MIT) — Chinese metaphysics MCP tool definitions and core calculators.
+   - `iztro` (MIT) — Zi Wei Dou Shu astrolabe engine.
+   - `circular-natal-horoscope-js` (MIT), `moment-timezone` (MIT), `tz-lookup` (CC0/Public Domain) — Western astrology & timezone utilities in `agent/external/taibu-runtime`.
