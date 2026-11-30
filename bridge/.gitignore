@@ -1,0 +1,13 @@
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.deepeval/
+preview-*.png
+scripts/.wikisource-cache/
+data/
+.env
+.env.*
+!.env.example
+.cloudflared/
+cloudflared/
