@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "willfate"
+version = "0.1.0"
+description = "Local-first Chinese metaphysics chart engine, long-term memory & personal growth AI framework (Skill + 22-tool MCP + CLI)"
+readme = "AGENTS.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "lunar-python>=1.3.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0.0",
+    "pypdf>=4.0.0",
+    "PyMuPDF>=1.24.0",
+    "python-docx>=1.1.0",
+    "beautifulsoup4>=4.12.0",
+]
+rerank = [
+    "numpy>=1.26",
+    "onnxruntime>=1.19.0",
+    "tokenizers>=0.20.0",
+]
+graph = [
+    "neo4j>=5.20,<6",
+]
+
+[project.scripts]
+willfate = "willfate_cli:main"
+
+[tool.setuptools]
+py-modules = ["willfate_cli"]
+
+[tool.setuptools.packages.find]
+where = ["agent"]
+include = ["fortune_agents*", "graph*"]

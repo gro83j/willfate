@@ -1,0 +1,7 @@
+# Minimal core dependency (SQLite FTS5, sparse TF-IDF vectors, and MCP stdio use Python stdlib)
+lunar-python>=1.3.0
+
+# Optional extras (install as needed):
+#   pip install -r agent/requirements-optional.txt     # PDF/EPUB/DOCX book ingest & chart OCR
+#   pip install -r agent/requirements-book-rerank.txt  # Local ONNX BGE cross-encoder reranking
+#   pip install -r agent/requirements-graph.txt        # Optional Neo4j graph memory layer

@@ -11,6 +11,7 @@ import datetime
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 AGENT_ROOT = Path(__file__).resolve().parents[1]
 if str(AGENT_ROOT) not in sys.path:
@@ -90,7 +91,7 @@ def reading_files(readings_dir: Path, n: int) -> list[Path]:
     excluded = {"README.md", "_TEMPLATE.md", "_ACTION_PLAN_TEMPLATE.md"}
     files = [p for p in readings_dir.glob("*.md") if p.name not in excluded]
     files.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    return files[:n]
+    return files[: max(0, int(n))]
 
 
 def chart_files(charts_dir: Path) -> list[Path]:
@@ -120,19 +121,17 @@ def pending_lines(facts_text: str | None) -> list[str]:
     return out
 
 
-def main() -> int:
+def build_warmstart_briefing(*, readings_limit: int = 2, out_path: str | Path | None = None) -> dict[str, Any]:
     dirs = resolve_dirs()
-    ap = argparse.ArgumentParser(description="Build local willfate warmstart briefing")
-    ap.add_argument("--out", default=str(dirs["default_out"]))
-    ap.add_argument("--readings", type=int, default=2)
-    args = ap.parse_args()
+    target = Path(out_path).expanduser() if out_path else dirs["default_out"]
 
     now = datetime.datetime.now()
     facts = read_text(dirs["facts"])
     psych = read_text(dirs["psych"])
-    readings = reading_files(dirs["readings"], args.readings)
+    readings = reading_files(dirs["readings"], readings_limit)
     charts = chart_files(dirs["charts"])
     pending = pending_lines(facts)
+    gz = now_ganzhi(now)
 
     lines: list[str] = []
     add = lines.append
@@ -146,7 +145,6 @@ def main() -> int:
     add("")
     add("## 0. 时间锚点")
     add(f"- 现在: {now.strftime('%Y-%m-%d %H:%M')}（Asia/Shanghai）")
-    gz = now_ganzhi(now)
     if gz:
         add(f"- 当下四柱: {gz}")
     add("- 节气换月换年以 taibu/lunar 为准，跨节气边界先核历法再下结论。")
@@ -159,8 +157,7 @@ def main() -> int:
     else:
         add(
             "（首次使用冷启动：本地尚未建立个人档案。请温和询问用户的称呼、性别、"
-            "公历出生年月日时分与出生地，使用 mingli_mcp.py 排本命盘核验后，"
-            "调用 account_profile_ingest.py 写入本地长期记忆。）"
+            "公历出生年月日时分与出生地，排本命盘核验后写入本地长期记忆。）"
         )
     add("")
 
@@ -207,20 +204,46 @@ def main() -> int:
     add("")
     add("- 本简报只读；若已有档案，输出简短个人简报后问 1 个问题即可开始；若无档案，引导完成首次建档。")
     add("- 算命/成长话题按 willfate-fortune-router 规范执行。")
-    add("- 用户直述新现实事实 → 当轮调用 agent/scripts/account_profile_ingest.py 回写；测算结论一律不入个人档案。")
+    add("- 用户直述新现实事实 → 当轮调用 willfate_profile_ingest 或 profile ingest 回写；测算结论一律不入个人档案。")
     add("- 档案与用户新说法冲突时以用户为准，确认后更新档案。")
     add("- 心理画像仅作表达参考假设，不做诊断；每轮最多追问 1 个关键问题。")
     add("")
 
-    out_path = Path(args.out).expanduser()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines), encoding="utf-8")
-    size = out_path.stat().st_size
-    print(f"BRIEFING: {out_path}")
-    print(f"BYTES: {size}")
-    print(f"FACTS: {'ok' if facts else 'missing'}")
-    print(f"PSYCH: {'ok' if psych else 'missing'}")
-    print(f"READINGS: {len(readings)}  CHARTS: {len(charts)}  PENDING: {len(pending)}")
+    content = "\n".join(lines)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+    size = target.stat().st_size
+    return {
+        "briefing_path": str(target),
+        "bytes": size,
+        "home": str(dirs["ws"]),
+        "is_cold_start": facts is None,
+        "facts_present": bool(facts),
+        "psych_present": bool(psych),
+        "current_ganzhi": gz or "",
+        "readings_count": len(readings),
+        "charts_count": len(charts),
+        "pending_count": len(pending),
+        "charts": [p.stem for p in charts],
+        "readings": [p.name for p in readings],
+        "pending": pending,
+        "content": content,
+    }
+
+
+def main() -> int:
+    dirs = resolve_dirs()
+    ap = argparse.ArgumentParser(description="Build local willfate warmstart briefing")
+    ap.add_argument("--out", default=str(dirs["default_out"]))
+    ap.add_argument("--readings", type=int, default=2)
+    args = ap.parse_args()
+
+    res = build_warmstart_briefing(readings_limit=args.readings, out_path=args.out)
+    print(f"BRIEFING: {res['briefing_path']}")
+    print(f"BYTES: {res['bytes']}")
+    print(f"FACTS: {'ok' if res['facts_present'] else 'missing'}")
+    print(f"PSYCH: {'ok' if res['psych_present'] else 'missing'}")
+    print(f"READINGS: {res['readings_count']}  CHARTS: {res['charts_count']}  PENDING: {res['pending_count']}")
     return 0
 
 

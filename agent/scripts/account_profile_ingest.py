@@ -3,7 +3,7 @@ from __future__ import annotations
 """Ingest user-stated profile facts into the local willfate memory store.
 
 This is the write-back path for real-life facts the user tells the agent
-(residence, occupation, career plans, projects, relationships, preferences...).
+(birth data, residence, occupation, stage goals, communication preferences...).
 It deliberately excludes any divination/reading conclusion: those belong in
 reading logs and chart caches, never in the canonical personal profile.
 """
@@ -13,6 +13,7 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -80,9 +81,12 @@ def append_ledger(path: Path, spec: dict, date_str: str, profile_id: str) -> Non
     if date_str not in existing:
         to_add.extend(["", f"## {date_str}"])
     for entry in entries:
-        category = str(entry.get("category", "")).strip()
-        content = str(entry.get("content", "")).strip()
-        ref = str(entry.get("ref", "")).strip()
+        if isinstance(entry, str):
+            category, content, ref = "", entry.strip(), ""
+        else:
+            category = str(entry.get("category", "")).strip()
+            content = str(entry.get("content", "")).strip()
+            ref = str(entry.get("ref", "")).strip()
         if not content:
             continue
         line = f"- [{category}] {content}" if category else f"- {content}"
@@ -113,8 +117,123 @@ def merge_profile_payload(db: MemoryDB, profile_id: str, patch: dict) -> dict:
             payload[key] = merged
         else:
             payload[key] = value
+    payload["facts_updated_at"] = now_iso()
     db.upsert_profile(profile_id, payload, source="profile-facts-ingest")
     return payload
+
+
+def _close_db(db: MemoryDB) -> None:
+    if hasattr(db, "close") and callable(db.close):
+        db.close()
+    elif hasattr(db, "conn"):
+        try:
+            db.conn.close()
+        except Exception:
+            pass
+
+
+def ingest_profile_spec(
+    spec: dict[str, Any],
+    *,
+    profile_id: str = "primary",
+    source: str = "user-profile-ingest",
+    ledger_path: str | Path | None = None,
+    date_str: str = "",
+    dry_run: bool = False,
+    no_reindex: bool = False,
+) -> dict[str, Any]:
+    settings = load_settings()
+    db = MemoryDB(settings.memory_db_path)
+    try:
+        db.init_schema()
+        retriever = HybridRetriever(settings, db, db)
+        existing = existing_memory_texts(db)
+        effective_date = date_str.strip() or datetime.now(TZ).date().isoformat()
+
+        added: list[dict[str, Any]] = []
+        skipped: list[str] = []
+        for item in spec.get("facts") or []:
+            content = normalize(item.get("content", ""))
+            kind = str(item.get("kind", "stable_fact")).strip() or "stable_fact"
+            if kind not in FACT_KINDS:
+                raise ValueError(f"unsupported kind: {kind}")
+            if not content:
+                continue
+            if content in existing:
+                skipped.append(content)
+                continue
+            raw_tags = item.get("tags", "")
+            tags = ",".join(str(x).strip() for x in raw_tags if str(x).strip()) if isinstance(raw_tags, list) else str(raw_tags or "").strip()
+            metadata: dict[str, Any] = {
+                "ingested_at": now_iso(),
+                "source": "account-profile-ingest",
+                "user_stated": True,
+                "exclude_from_readings": True,
+            }
+            ref = str(item.get("ref", "")).strip()
+            if ref:
+                metadata["ref"] = ref
+            payload = LangMemStyleExtractor.serialize_content(
+                ExtractedMemory(
+                    kind=kind,
+                    content=content,
+                    tags=tags,
+                    importance=int(item.get("importance", 7)),
+                    metadata=metadata,
+                )
+            )
+            if dry_run:
+                added.append({"kind": kind, "content": content, "dry_run": True})
+                continue
+            memory_id = retriever.remember(
+                content=payload,
+                kind=kind,
+                source=source,
+                tags=tags,
+                reindex=False,
+            )
+            existing.add(content)
+            added.append({"id": memory_id, "kind": kind, "content": content})
+
+        result: dict[str, Any] = {
+            "db": str(settings.memory_db_path),
+            "profile_id": profile_id,
+            "dry_run": bool(dry_run),
+            "added": added,
+            "skipped": skipped,
+        }
+
+        if not dry_run:
+            rebuilt = None
+            if added and not no_reindex:
+                rebuilt = retriever.rebuild_memory_vectors()
+            safe_id = str(profile_id or "primary").replace(":", "_")
+            resolved_ledger = (
+                Path(ledger_path).expanduser()
+                if ledger_path
+                else settings.memory_dir / "profiles" / f"{safe_id}_profile_facts.md"
+            )
+            append_ledger(resolved_ledger, spec, effective_date, profile_id)
+
+            psych_note = str(spec.get("psychological_profile") or "").strip()
+            if psych_note:
+                psych_path = settings.memory_dir / "profiles" / f"{safe_id}_psychological_profile.md"
+                psych_path.parent.mkdir(parents=True, exist_ok=True)
+                psych_path.write_text(psych_note + "\n", encoding="utf-8")
+                result["psychological_profile"] = str(psych_path)
+
+            payload_out = None
+            patch = spec.get("profile_patch") or {}
+            if patch:
+                payload_out = merge_profile_payload(db, profile_id, patch)
+            result["rebuilt"] = rebuilt
+            result["ledger"] = str(resolved_ledger)
+            if payload_out is not None:
+                result["profile_keys"] = sorted(payload_out.keys())
+                result["facts_updated_at"] = payload_out.get("facts_updated_at")
+        return result
+    finally:
+        _close_db(db)
 
 
 def main() -> int:
@@ -134,81 +253,18 @@ def main() -> int:
     args = parser.parse_args()
 
     spec = json.loads(Path(args.facts).read_text(encoding="utf-8"))
-    settings = load_settings()
-    db = MemoryDB(settings.memory_db_path)
-    db.init_schema()
-    retriever = HybridRetriever(settings, db, db)
-
-    existing = existing_memory_texts(db)
-    date_str = args.date.strip() or datetime.now(TZ).date().isoformat()
-
-    added: list[dict] = []
-    skipped: list[str] = []
-    for item in spec.get("facts") or []:
-        content = normalize(item.get("content", ""))
-        kind = str(item.get("kind", "stable_fact")).strip() or "stable_fact"
-        if kind not in FACT_KINDS:
-            raise SystemExit(f"unsupported kind: {kind}")
-        if not content:
-            continue
-        if content in existing:
-            skipped.append(content)
-            continue
-        tags = str(item.get("tags", "")).strip()
-        metadata = {
-            "ingested_at": now_iso(),
-            "source": "account-profile-ingest",
-            "user_stated": True,
-            "exclude_from_readings": True,
-        }
-        ref = str(item.get("ref", "")).strip()
-        if ref:
-            metadata["ref"] = ref
-        payload = LangMemStyleExtractor.serialize_content(
-            ExtractedMemory(
-                kind=kind,
-                content=content,
-                tags=tags,
-                importance=int(item.get("importance", 7)),
-                metadata=metadata,
-            )
-        )
-        if args.dry_run:
-            added.append({"kind": kind, "content": content, "dry_run": True})
-            continue
-        memory_id = retriever.remember(
-            content=payload,
-            kind=kind,
+    try:
+        result = ingest_profile_spec(
+            spec,
+            profile_id=args.profile_id,
             source=args.source,
-            tags=tags,
-            reindex=False,
+            ledger_path=args.ledger or None,
+            date_str=args.date,
+            dry_run=args.dry_run,
+            no_reindex=args.no_reindex,
         )
-        existing.add(content)
-        added.append({"id": memory_id, "kind": kind, "content": content})
-
-    result: dict = {
-        "db": str(settings.memory_db_path),
-        "profile_id": args.profile_id,
-        "dry_run": bool(args.dry_run),
-        "added": added,
-        "skipped": skipped,
-    }
-
-    if not args.dry_run:
-        rebuilt = None
-        if added and not args.no_reindex:
-            rebuilt = retriever.rebuild_memory_vectors()
-        ledger_path = Path(args.ledger).expanduser() if args.ledger else settings.memory_dir / "profiles" / f"{args.profile_id}_profile_facts.md"
-        append_ledger(ledger_path, spec, date_str, args.profile_id)
-        payload = None
-        patch = spec.get("profile_patch") or {}
-        if patch:
-            payload = merge_profile_payload(db, args.profile_id, patch)
-        result["rebuilt"] = rebuilt
-        result["ledger"] = str(ledger_path)
-        if payload is not None:
-            result["profile_keys"] = sorted(payload.keys())
-            result["facts_updated_at"] = payload.get("facts_updated_at")
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
