@@ -1,6 +1,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 import subprocess
+import sys
 
 import pytest
 
@@ -90,6 +91,7 @@ def test_failed_probe_is_not_missing_executable_and_retries_are_bounded(tmp_path
     assert runtime.generation_failure('codex_probe_failed: version timeout')['code']=='codex_probe_failed'
 
 
+@pytest.mark.skipif(sys.platform != 'win32', reason='Windows desktop Codex install layout')
 def test_desktop_binary_does_not_fall_back_to_old_npm_shim(tmp_path,monkeypatch):
     app=tmp_path/'local'/'OpenAI'/'Codex'/'bin'/'test-install'/'codex.exe'
     app.parent.mkdir(parents=True);app.touch()
