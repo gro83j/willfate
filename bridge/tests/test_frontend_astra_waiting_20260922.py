@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -125,6 +126,7 @@ process.stdout.write(JSON.stringify(requests));
         assert group[1]["body"]["force_mode"] == "reading"
 
 
+@pytest.mark.skipif(sys.platform != 'win32', reason='Uses the local Windows Playwright/Chrome install')
 @pytest.mark.parametrize("width,height", [(1280, 720), (390, 720), (320, 568)])
 @pytest.mark.parametrize("motion", ["no-preference", "reduce"])
 def test_waiting_layout_keeps_long_messages_and_transition_cards_in_flow(width, height, motion):
